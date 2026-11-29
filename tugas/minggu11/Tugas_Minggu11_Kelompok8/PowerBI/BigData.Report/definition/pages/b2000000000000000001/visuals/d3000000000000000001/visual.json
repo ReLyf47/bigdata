@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d3000000000000000001",
+  "position": {
+    "x": 30,
+    "y": 690,
+    "z": 8,
+    "height": 360,
+    "width": 600,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics nhtsa_api_cases"
+                    }
+                  },
+                  "Property": "StateName"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.StateName",
+              "nativeQueryRef": "StateName",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics nhtsa_api_cases"
+                    }
+                  },
+                  "Property": "Total Fatalities"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.Total Fatalities",
+              "nativeQueryRef": "Total Fatalities"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "analytics nhtsa_api_cases"
+                  }
+                },
+                "Property": "Total Fatalities"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Korban Jiwa per Negara Bagian'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

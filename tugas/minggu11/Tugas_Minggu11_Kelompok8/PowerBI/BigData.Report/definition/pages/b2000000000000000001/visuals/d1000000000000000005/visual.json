@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d1000000000000000005",
+  "position": {
+    "x": 1430,
+    "y": 30,
+    "z": 5,
+    "height": 150,
+    "width": 460,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics nhtsa_api_cases"
+                    }
+                  },
+                  "Property": "StateName"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.StateName",
+              "nativeQueryRef": "StateName",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter Negara Bagian'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

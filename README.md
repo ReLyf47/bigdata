@@ -32,6 +32,7 @@ bigdata/
 │   │   └── build_doc_with_screenshots.py
 │   └── powerbi/                     # Utilitas otomatisasi Power BI PBIP & TMDL
 │       ├── build_pbir_visuals.py
+│       ├── build_minggu11_pbip.py   # Generator proyek Power BI PBIP Minggu 11
 │       └── patch_tmdl.py
 ├── docs/                            # Dokumentasi, arsitektur, & aset laporan
 │   ├── architecture/                # Diagram arsitektur pipeline ETL
@@ -61,6 +62,7 @@ bigdata/
 │   └── minggu11/
 │       ├── README_ELT_SUPABASE.md         # Panduan eksekusi ELT live (Airbyte, Supabase, dbt, Airflow)
 │       ├── Tugas_Minggu11_Kelompok8/      # Luaran tugas ELT siap dikumpulkan
+│       │   ├── PowerBI/                   # Proyek Power BI Desktop (BigData.pbip, Report & SemanticModel)
 │       │   ├── Source_Code/ELT_Pipeline.ipynb
 │       │   ├── Source_Code/postgres_elt_transform.sql
 │       │   ├── Source_Code/powerbi_analytics_query.pq

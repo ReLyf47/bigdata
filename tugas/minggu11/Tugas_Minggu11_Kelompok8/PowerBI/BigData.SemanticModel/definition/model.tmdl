@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["analytics accidents","analytics nhtsa_api_cases"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'analytics accidents'
+ref table 'analytics nhtsa_api_cases'
+ref table DateTableTemplate_6fb1725e-28bc-5264-b7d9-df9556401c40
+ref table LocalDateTable_b70added-3daa-5e69-a593-045df79b19ec
+ref table LocalDateTable_ff9510e8-4087-5b91-9ac5-12f15df578f4
+ref table LocalDateTable_2035d02d-c61a-5b6e-b3ce-2450965b8050
+ref table LocalDateTable_17b9948c-fd8b-584b-a06c-b291b17c35c7
+
+ref cultureInfo en-US

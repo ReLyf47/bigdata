@@ -1,0 +1,19 @@
+relationship 6004236a-040b-54e4-bcb6-695ae4e54bce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'analytics accidents'.Accident_Date
+	toColumn: LocalDateTable_b70added-3daa-5e69-a593-045df79b19ec.Date
+
+relationship 7d54f5dd-d1bd-58d4-a776-8e01050c0705
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'analytics accidents'.Start_Time
+	toColumn: LocalDateTable_ff9510e8-4087-5b91-9ac5-12f15df578f4.Date
+
+relationship 9cb22340-0eed-5842-9a34-ce8a4c38b1ca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'analytics accidents'.End_Time
+	toColumn: LocalDateTable_2035d02d-c61a-5b6e-b3ce-2450965b8050.Date
+
+relationship 21eb59fd-d505-525f-ab73-9a389e89f5d9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'analytics nhtsa_api_cases'.Crash_Date
+	toColumn: LocalDateTable_17b9948c-fd8b-584b-a06c-b291b17c35c7.Date

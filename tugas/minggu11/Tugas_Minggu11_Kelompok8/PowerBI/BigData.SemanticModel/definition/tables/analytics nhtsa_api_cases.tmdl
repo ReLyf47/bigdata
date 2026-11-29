@@ -1,0 +1,144 @@
+table 'analytics nhtsa_api_cases'
+	lineageTag: eb1ca6d9-a575-5a8a-8d85-3face024b38f
+
+	measure 'Total Cases' = COUNTROWS('analytics nhtsa_api_cases')
+		formatString: #,##0
+		lineageTag: ac93b0fd-c8e1-5d8e-a62d-eb5ef7a6b9d7
+
+	measure 'Total Fatalities' = SUM('analytics nhtsa_api_cases'[Fatals])
+		formatString: #,##0
+		lineageTag: fcc1bb17-d9f3-569f-a8f9-b2b4546858be
+
+	measure 'Total Vehicles' = SUM('analytics nhtsa_api_cases'[TotalVehicles])
+		formatString: #,##0
+		lineageTag: e8fc49bc-282f-55f8-b76e-a76b99042afa
+
+	measure 'Avg Fatalities' = AVERAGE('analytics nhtsa_api_cases'[Fatals])
+		formatString: 0.00
+		lineageTag: 3784fadd-2ac6-5733-b540-2fe5f3d47133
+
+	measure 'Total Persons' = SUM('analytics nhtsa_api_cases'[Persons])
+		formatString: #,##0
+		lineageTag: a532ed78-c90b-55ba-b7c9-7eb757a0d7a3
+
+	measure 'Total Pedestrians' = SUM('analytics nhtsa_api_cases'[Peds])
+		formatString: #,##0
+		lineageTag: 15fdd6e9-934a-586e-a893-04a3175fd763
+
+	column St_Case
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f451216-78e0-5362-9750-3f960aa56ef4
+		summarizeBy: none
+		sourceColumn: St_Case
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: fcce03f8-0020-5adc-982e-d3c976791412
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateName
+		dataType: string
+		lineageTag: f06944b4-4c06-5198-a43e-ff9ab39b13e0
+		summarizeBy: none
+		sourceColumn: StateName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountyName
+		dataType: string
+		lineageTag: 35d40eb1-2bc9-5dc1-873c-930c4e45c8dc
+		summarizeBy: none
+		sourceColumn: CountyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Crash_Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8bf4fc46-81f4-54c0-ac24-34649340755f
+		summarizeBy: none
+		sourceColumn: Crash_Date
+
+		variation Variation
+			isDefault
+			relationship: 21eb59fd-d505-525f-ab73-9a389e89f5d9
+			defaultHierarchy: LocalDateTable_17b9948c-fd8b-584b-a06c-b291b17c35c7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fatals
+		dataType: int64
+		formatString: 0
+		lineageTag: c876d1b6-0d59-5fe3-8444-d785b661ba14
+		summarizeBy: sum
+		sourceColumn: Fatals
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peds
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bcbd0e6-b7ed-52e0-b300-ef08e4df8b18
+		summarizeBy: sum
+		sourceColumn: Peds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Persons
+		dataType: int64
+		formatString: 0
+		lineageTag: 0284343e-8d93-57c4-855c-834398eb10d8
+		summarizeBy: sum
+		sourceColumn: Persons
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalVehicles
+		dataType: int64
+		formatString: 0
+		lineageTag: bfb05b67-4af8-5fe1-944b-cfcf0a73c1ab
+		summarizeBy: sum
+		sourceColumn: TotalVehicles
+
+		annotation SummarizationSetBy = Automatic
+
+	column NHTSA_Region
+		dataType: string
+		lineageTag: 3c6a1dd9-77e8-54b7-bc0d-bb7232c1b1c5
+		summarizeBy: none
+		sourceColumn: NHTSA_Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fatality_Risk_Tier
+		dataType: string
+		lineageTag: 765279f7-386a-5f04-9f89-832e4e23356d
+		summarizeBy: none
+		sourceColumn: Fatality_Risk_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Source
+		dataType: string
+		lineageTag: 16771646-ecd3-5524-8805-35b3ec0d3436
+		summarizeBy: none
+		sourceColumn: Data_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics nhtsa_api_cases' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-2.pooler.supabase.com", "postgres"),
+				    analytics_nhtsa_api_cases = Source{[Schema="analytics",Item="nhtsa_api_cases"]}[Data]
+				in
+				    analytics_nhtsa_api_cases
+
+	annotation PBI_ResultType = Table

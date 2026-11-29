@@ -1,0 +1,278 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d3000000000000000003",
+  "position": {
+    "x": 1260,
+    "y": 690,
+    "z": 10,
+    "height": 360,
+    "width": 630,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics nhtsa_api_cases"
+                    }
+                  },
+                  "Property": "St_Case"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.St_Case",
+              "nativeQueryRef": "St_Case"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics nhtsa_api_cases"
+                    }
+                  },
+                  "Property": "CountyName"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.CountyName",
+              "nativeQueryRef": "CountyName"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics nhtsa_api_cases"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Crash_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Year"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.Crash_Date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "Crash_Date Year"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics nhtsa_api_cases"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Crash_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Quarter"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.Crash_Date.Variation.Date Hierarchy.Quarter",
+              "nativeQueryRef": "Crash_Date Quarter"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics nhtsa_api_cases"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Crash_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Month"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.Crash_Date.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "Crash_Date Month"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics nhtsa_api_cases"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Crash_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Day"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.Crash_Date.Variation.Date Hierarchy.Day",
+              "nativeQueryRef": "Crash_Date Day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics nhtsa_api_cases"
+                    }
+                  },
+                  "Property": "StateName"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.StateName",
+              "nativeQueryRef": "StateName"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "analytics nhtsa_api_cases"
+                        }
+                      },
+                      "Property": "Fatals"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(analytics nhtsa_api_cases.Fatals)",
+              "nativeQueryRef": "Sum of Fatals"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "analytics nhtsa_api_cases"
+                        }
+                      },
+                      "Property": "TotalVehicles"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(analytics nhtsa_api_cases.TotalVehicles)",
+              "nativeQueryRef": "Sum of TotalVehicles"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "analytics nhtsa_api_cases"
+                        }
+                      },
+                      "Property": "Persons"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(analytics nhtsa_api_cases.Persons)",
+              "nativeQueryRef": "Sum of Persons"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "analytics nhtsa_api_cases"
+                        }
+                      },
+                      "Property": "Peds"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(analytics nhtsa_api_cases.Peds)",
+              "nativeQueryRef": "Sum of Peds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics nhtsa_api_cases"
+                    }
+                  },
+                  "Property": "Fatality_Risk_Tier"
+                }
+              },
+              "queryRef": "analytics nhtsa_api_cases.Fatality_Risk_Tier",
+              "nativeQueryRef": "Fatality_Risk_Tier"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detail Kasus Fatal NHTSA CrashAPI'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

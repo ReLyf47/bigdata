@@ -1,0 +1,249 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c3000000000000000003",
+  "position": {
+    "x": 1260,
+    "y": 690,
+    "z": 11,
+    "height": 360,
+    "width": 630,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics accidents"
+                    }
+                  },
+                  "Property": "ID"
+                }
+              },
+              "queryRef": "analytics accidents.ID",
+              "nativeQueryRef": "ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics accidents"
+                    }
+                  },
+                  "Property": "NHTSA_State_Name"
+                }
+              },
+              "queryRef": "analytics accidents.NHTSA_State_Name",
+              "nativeQueryRef": "NHTSA_State_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics accidents"
+                    }
+                  },
+                  "Property": "County"
+                }
+              },
+              "queryRef": "analytics accidents.County",
+              "nativeQueryRef": "County"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics accidents"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Accident_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Year"
+                }
+              },
+              "queryRef": "analytics accidents.Accident_Date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "Accident_Date Year"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics accidents"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Accident_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Quarter"
+                }
+              },
+              "queryRef": "analytics accidents.Accident_Date.Variation.Date Hierarchy.Quarter",
+              "nativeQueryRef": "Accident_Date Quarter"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics accidents"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Accident_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Month"
+                }
+              },
+              "queryRef": "analytics accidents.Accident_Date.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "Accident_Date Month"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "analytics accidents"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Accident_Date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Day"
+                }
+              },
+              "queryRef": "analytics accidents.Accident_Date.Variation.Date Hierarchy.Day",
+              "nativeQueryRef": "Accident_Date Day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics accidents"
+                    }
+                  },
+                  "Property": "Severity_Label"
+                }
+              },
+              "queryRef": "analytics accidents.Severity_Label",
+              "nativeQueryRef": "Severity_Label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics accidents"
+                    }
+                  },
+                  "Property": "Weather_Group"
+                }
+              },
+              "queryRef": "analytics accidents.Weather_Group",
+              "nativeQueryRef": "Weather_Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics accidents"
+                    }
+                  },
+                  "Property": "Duration_Category"
+                }
+              },
+              "queryRef": "analytics accidents.Duration_Category",
+              "nativeQueryRef": "Duration_Category"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "analytics accidents"
+                        }
+                      },
+                      "Property": "Duration_Minutes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(analytics accidents.Duration_Minutes)",
+              "nativeQueryRef": "Sum of Duration_Minutes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ringkasan Detail Insiden Kecelakaan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

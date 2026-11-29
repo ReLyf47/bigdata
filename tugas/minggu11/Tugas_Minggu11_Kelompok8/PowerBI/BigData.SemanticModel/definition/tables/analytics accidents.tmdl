@@ -1,0 +1,284 @@
+table 'analytics accidents'
+	lineageTag: aafc4b38-1475-5e1b-b333-3176efc9581b
+
+	measure 'Total Accidents' = DISTINCTCOUNT('analytics accidents'[ID])
+		formatString: #,##0
+		lineageTag: 10659e79-3b55-53b2-ba46-ea6a67e8bda0
+
+	measure 'Severe Accidents' = CALCULATE(DISTINCTCOUNT('analytics accidents'[ID]), 'analytics accidents'[Severity] = 4)
+		formatString: #,##0
+		lineageTag: d9327ef7-4686-54db-93d1-7f14e11d309f
+
+	measure 'Severe Case Rate' = DIVIDE([Severe Accidents], [Total Accidents], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 130b52ac-b59e-5784-9be5-78af0c7cafe0
+
+	measure 'Avg Duration (Min)' = AVERAGE('analytics accidents'[Duration_Minutes])
+		formatString: 0.00
+		lineageTag: 6d080da4-cc9e-5014-86c7-b83c95e9f7fc
+
+	measure 'Weekend Accidents' = CALCULATE(DISTINCTCOUNT('analytics accidents'[ID]), 'analytics accidents'[Is_Weekend] = 1)
+		formatString: #,##0
+		lineageTag: 0c530b61-c6f1-52c9-9ae9-6b9c5d55fade
+
+	measure 'Avg Temperature (F)' = AVERAGE('analytics accidents'[Temperature(F)])
+		formatString: 0.0
+		lineageTag: 00f86737-6406-5792-80a5-11145ce37130
+
+	column ID
+		dataType: string
+		lineageTag: 0a018be5-a93c-5c26-90ba-84bbbd2c200e
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		dataType: int64
+		formatString: 0
+		lineageTag: 37e52737-b96b-5887-9c5f-e45d51ba4b72
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity_Label
+		dataType: string
+		lineageTag: 7109bc1a-50b5-5f92-9345-67824df06255
+		summarizeBy: none
+		sourceColumn: Severity_Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3fd51f38-03aa-5f6a-bad5-9ab0d9125ac7
+		summarizeBy: none
+		sourceColumn: Start_Time
+
+		variation Variation
+			isDefault
+			relationship: 7d54f5dd-d1bd-58d4-a776-8e01050c0705
+			defaultHierarchy: LocalDateTable_ff9510e8-4087-5b91-9ac5-12f15df578f4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column End_Time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: feaba2c5-f97b-56d6-ba4a-4a0b9ac4f9ec
+		summarizeBy: none
+		sourceColumn: End_Time
+
+		variation Variation
+			isDefault
+			relationship: 9cb22340-0eed-5842-9a34-ce8a4c38b1ca
+			defaultHierarchy: LocalDateTable_2035d02d-c61a-5b6e-b3ce-2450965b8050.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Accident_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e3c25c53-22bc-5f58-9c75-75667ed58a8d
+		summarizeBy: none
+		sourceColumn: Accident_Date
+
+		variation Variation
+			isDefault
+			relationship: 6004236a-040b-54e4-bcb6-695ae4e54bce
+			defaultHierarchy: LocalDateTable_b70added-3daa-5e69-a593-045df79b19ec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 09f9179a-1720-54fc-87b7-217aa7165f9f
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 636feb98-9814-5e98-a89e-6f3a6fca5484
+		summarizeBy: none
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_of_Week
+		dataType: string
+		lineageTag: 4f910688-6699-57e9-b4e1-28aca916c6cb
+		summarizeBy: none
+		sourceColumn: Day_of_Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ad26cc4-dc83-530f-aaac-5ed143ec2b8f
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duration_Minutes
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 279eb82f-90ac-5149-b57d-95091e1f45a8
+		summarizeBy: sum
+		sourceColumn: Duration_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duration_Category
+		dataType: string
+		lineageTag: fbbd9f67-64c6-5ce1-857a-eaa83172a324
+		summarizeBy: none
+		sourceColumn: Duration_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e6ee44d5-30ff-5e82-8342-a074e70e4cfb
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column County
+		dataType: string
+		lineageTag: 0e4ee62b-e94d-58c4-8ee2-08f6abd864cc
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 89aecc1d-f699-5041-ab5c-8bdae83a437d
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column NHTSA_State_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 907fb899-9346-521a-bf71-b21a72d51977
+		summarizeBy: none
+		sourceColumn: NHTSA_State_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NHTSA_State_Name
+		dataType: string
+		lineageTag: aff86994-b45b-5ce3-a348-bc2800fe4000
+		summarizeBy: none
+		sourceColumn: NHTSA_State_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column NHTSA_Region
+		dataType: string
+		lineageTag: 992cf58f-509e-50fa-abae-96fd6597bde2
+		summarizeBy: none
+		sourceColumn: NHTSA_Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column NHTSA_Fatality_Risk_Tier
+		dataType: string
+		lineageTag: 643e53a1-5c96-580c-8695-985fc25b658f
+		summarizeBy: none
+		sourceColumn: NHTSA_Fatality_Risk_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column NHTSA_API_Latest_FARS_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: dd404be1-3b1a-5618-ab69-b3ca649bdd7c
+		summarizeBy: none
+		sourceColumn: NHTSA_API_Latest_FARS_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temperature(F)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2e89366a-f73a-50d9-b602-8f30df0376db
+		summarizeBy: sum
+		sourceColumn: Temperature(F)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Humidity(%)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 032b799f-565a-57d1-b248-46b8c24f1e48
+		summarizeBy: sum
+		sourceColumn: Humidity(%)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visibility(mi)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: bc56e19a-88ed-5b67-8b2d-917c633090db
+		summarizeBy: sum
+		sourceColumn: Visibility(mi)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weather_Condition
+		dataType: string
+		lineageTag: 4a5bd756-9c1d-55e3-b030-133012fbeadb
+		summarizeBy: none
+		sourceColumn: Weather_Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weather_Group
+		dataType: string
+		lineageTag: 7cdc5d69-0c96-5e76-a2fe-d696145e49c4
+		summarizeBy: none
+		sourceColumn: Weather_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weather_Code
+		dataType: int64
+		formatString: 0
+		lineageTag: 91d329b5-bdf2-58d4-a179-ca270860108c
+		summarizeBy: none
+		sourceColumn: Weather_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Source
+		dataType: string
+		lineageTag: 841c666d-b1b3-5bfb-9c0d-5170fec96352
+		summarizeBy: none
+		sourceColumn: Data_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics accidents' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-2.pooler.supabase.com", "postgres"),
+				    analytics_accidents = Source{[Schema="analytics",Item="accidents"]}[Data]
+				in
+				    analytics_accidents
+
+	annotation PBI_ResultType = Table

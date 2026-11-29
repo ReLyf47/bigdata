@@ -15,6 +15,10 @@ Implementasi Minggu 11 menjalankan arsitektur ELT Minggu 9 secara penuh:
 tugas/minggu11/
 ├── README_ELT_SUPABASE.md
 ├── Tugas_Minggu11_Kelompok8/
+│   ├── PowerBI/
+│   │   ├── BigData.pbip                  # Proyek Power BI Desktop (PBIP) 2 halaman
+│   │   ├── BigData.Report/               # Definisi visual PBIR (US Accidents & NHTSA Fatal Cases)
+│   │   └── BigData.SemanticModel/        # Model semantik TMDL ke skema `analytics` Supabase
 │   ├── Source_Code/
 │   │   ├── ELT_Pipeline.ipynb            # Notebook verifikasi lokal (SQLite) & audit ELT
 │   │   ├── postgres_elt_transform.sql    # SQL referensi ekuivalen model dbt PostgreSQL
@@ -66,4 +70,5 @@ tugas/minggu11/
 - Eksekusi live (`manual__2026-11-28T15:22:31.326207+00:00`) selesai **00:04:00** dengan **23/23 `dbt test` PASS**.
 
 ### D. Power BI (Skema `analytics`)
-- Gunakan **Get Data → PostgreSQL database**, Host `aws-1-ap-southeast-2.pooler.supabase.com:5432`, Database `postgres`, lalu pilih tabel pada skema **`analytics`** (`analytics.accidents` dan `analytics.nhtsa_api_cases`), atau gunakan `Source_Code/powerbi_analytics_query.pq`.
+- Proyek Power BI Project (`.pbip`) siap pakai tersedia di `Tugas_Minggu11_Kelompok8/PowerBI/BigData.pbip` (2 halaman: **US Accidents Analytics** dari `analytics.accidents` dan **NHTSA Fatal Cases** dari `analytics.nhtsa_api_cases`).
+- Buka `PowerBI/BigData.pbip` di **Power BI Desktop (Windows)**, klik **Refresh**, lalu masukkan kredensial PostgreSQL (`aws-1-ap-southeast-2.pooler.supabase.com`, Database `postgres`, User `postgres.oijoxqstduwxbjlwcjqt`), atau gunakan **Get Data → PostgreSQL database** dengan skrip `Source_Code/powerbi_analytics_query.pq`.
