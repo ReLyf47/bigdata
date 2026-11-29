@@ -22,9 +22,9 @@ from pathlib import Path
 from psycopg2.extras import execute_values
 from sqlalchemy import create_engine
 
-DEFAULT_HOST = "aws-0-ap-southeast-1.pooler.supabase.com"
+DEFAULT_HOST = "aws-1-ap-southeast-2.pooler.supabase.com"
 DEFAULT_PORT = 5432
-DEFAULT_USER = "postgres.ywzjxhdulvltjmuohagu"
+DEFAULT_USER = "postgres.oijoxqstduwxbjlwcjqt"
 DEFAULT_DB = "postgres"
 
 NHTSA_STATES = {

@@ -1,52 +1,44 @@
-[14:51:17] [INFO] Konfigurasi ELT siap | root: /home/relyf/Big Data
-[14:51:17] [INFO] EXTRACT  | Memulai ekstraksi data mentah dari sumber (tanpa cleaning/transformasi) ...
-[14:51:24] [INFO] EXTRACT  | Sumber 1 (Kaggle CSV): 266,656 baris x 21 kolom (raw string)
-[14:51:24] [INFO] EXTRACT  | Sumber 2 (NHTSA Crash API JSON): 8,798 baris x 9 atribut
-[14:51:24] [INFO] EXTRACT  | Sumber 3 (NHTSA GetStates): 53 entitas referensi state
-[14:51:24] [INFO] EXTRACT  | Pemeriksaan awal (tanpa modifikasi):
-[14:51:24] [INFO] EXTRACT  |   Kaggle CSV -> missing/kosong: 0, duplikat ID: 0, variasi Weather_Condition: 81 (termasuk 187 'N/A Precipitation')
-[14:51:24] [INFO] EXTRACT  |   NHTSA API  -> missing: 0, duplikat eksak: 0, St_Case berulang lintas tahun: 6,909, format tanggal /Date(ms+0000)/
-[14:51:24] [INFO] EXTRACT  | Selesai dalam 6.15 detik
-[14:51:25] [INFO] LOAD     | Menghubungkan ke target storage (Supabase PostgreSQL / skema raw) ...
-[14:51:25] [INFO] LOAD     | Koneksi berhasil -> SQLite 3.53.1 | database: supabase_local.db | skema: raw
-[14:51:41] [INFO] LOAD     | 266,656 baris raw JSON berhasil dimuat ke raw.accidents (raw_accidents)
-[14:51:41] [INFO] LOAD     | 8,798 baris raw JSON berhasil dimuat ke raw.nhtsa_api_cases (raw_nhtsa_api_cases)
-[14:51:41] [INFO] LOAD     | 53 baris raw JSON berhasil dimuat ke raw.nhtsa_states (raw_nhtsa_states)
-[14:51:41] [INFO] LOAD     | Seluruh raw data berhasil disimpan & diverifikasi pembacaannya dalam 15.97 detik
-[14:51:41] [INFO] TRANSFORM| Menjalankan SQL transformasi di dalam target storage (raw_* -> analytics_*) ...
-[14:51:41] [INFO] TRANSFORM| (3a) Data Inspection pada tabel raw_* di dalam storage ...
-[14:51:55] [INFO] TRANSFORM|   raw_accidents: 266,656 baris | weather=81 variasi (187 N/A) | duplikat ID=0
-[14:51:55] [INFO] TRANSFORM|   raw_nhtsa_api_cases: 8,798 baris | tanggal sentinel invalid=11 | nilai metrik invalid=8 | CountyName berakhiran FIPS=8,798
-[14:52:03] [INFO] TRANSFORM| (3b-c) SQL analytics_accidents selesai dieksekusi di storage (8.44s)
-[14:52:04] [INFO] TRANSFORM| (3b-c) SQL analytics_nhtsa_api_cases selesai dieksekusi di storage (0.18s)
-[14:52:06] [INFO] TRANSFORM| (3d) Validasi analytics_accidents: 266,656 baris x 27 kolom | null=0 | duplikat=0 | cuaca=81->7 grup | checksum=576,217
-[14:52:06] [INFO] TRANSFORM| (3d) Validasi analytics_nhtsa_api_cases: 8,779 baris x 12 kolom | null=0 | duplikat=0 | checksum=2,269,732,984
-[14:52:06] [INFO] TRANSFORM| (3e) Bukti isolasi raw: raw_accidents=266,656 baris & raw_nhtsa_api_cases=8,798 baris tetap utuh!
-[14:52:06] [INFO] TRANSFORM| Tabel perbandingan raw vs analytics ditampilkan di atas
-[14:52:06] [INFO] === ELT PIPELINE DIMULAI (Extract -> Load Raw -> Transform In-DB) ===
-[14:52:06] [INFO] EXTRACT  | Memulai ekstraksi data mentah dari sumber (tanpa cleaning/transformasi) ...
-[14:52:13] [INFO] EXTRACT  | Sumber 1 (Kaggle CSV): 266,656 baris x 21 kolom (raw string)
-[14:52:13] [INFO] EXTRACT  | Sumber 2 (NHTSA Crash API JSON): 8,798 baris x 9 atribut
-[14:52:13] [INFO] EXTRACT  | Sumber 3 (NHTSA GetStates): 53 entitas referensi state
-[14:52:13] [INFO] EXTRACT  | Pemeriksaan awal (tanpa modifikasi):
-[14:52:13] [INFO] EXTRACT  |   Kaggle CSV -> missing/kosong: 0, duplikat ID: 0, variasi Weather_Condition: 81 (termasuk 187 'N/A Precipitation')
-[14:52:13] [INFO] EXTRACT  |   NHTSA API  -> missing: 0, duplikat eksak: 0, St_Case berulang lintas tahun: 6,909, format tanggal /Date(ms+0000)/
-[14:52:13] [INFO] EXTRACT  | Selesai dalam 6.57 detik
-[14:52:15] [INFO] LOAD     | Menghubungkan ke target storage (Supabase PostgreSQL / skema raw) ...
-[14:52:15] [INFO] LOAD     | Koneksi berhasil -> SQLite 3.53.1 | database: supabase_local.db | skema: raw
-[14:52:34] [INFO] LOAD     | 266,656 baris raw JSON berhasil dimuat ke raw.accidents (raw_accidents)
-[14:52:34] [INFO] LOAD     | 8,798 baris raw JSON berhasil dimuat ke raw.nhtsa_api_cases (raw_nhtsa_api_cases)
-[14:52:34] [INFO] LOAD     | 53 baris raw JSON berhasil dimuat ke raw.nhtsa_states (raw_nhtsa_states)
-[14:52:34] [INFO] LOAD     | Seluruh raw data berhasil disimpan & diverifikasi pembacaannya dalam 19.15 detik
-[14:52:34] [INFO] TRANSFORM| Menjalankan SQL transformasi di dalam target storage (raw_* -> analytics_*) ...
-[14:52:34] [INFO] TRANSFORM| (3a) Data Inspection pada tabel raw_* di dalam storage ...
-[14:52:35] [INFO] TRANSFORM|   raw_accidents: 266,656 baris | weather=81 variasi (187 N/A) | duplikat ID=0
-[14:52:35] [INFO] TRANSFORM|   raw_nhtsa_api_cases: 8,798 baris | tanggal sentinel invalid=11 | nilai metrik invalid=8 | CountyName berakhiran FIPS=8,798
-[14:52:46] [INFO] TRANSFORM| (3b-c) SQL analytics_accidents selesai dieksekusi di storage (10.26s)
-[14:52:46] [INFO] TRANSFORM| (3b-c) SQL analytics_nhtsa_api_cases selesai dieksekusi di storage (0.31s)
-[14:52:47] [INFO] TRANSFORM| (3d) Validasi analytics_accidents: 266,656 baris x 27 kolom | null=0 | duplikat=0 | cuaca=81->7 grup | checksum=576,217
-[14:52:47] [INFO] TRANSFORM| (3d) Validasi analytics_nhtsa_api_cases: 8,779 baris x 12 kolom | null=0 | duplikat=0 | checksum=2,269,732,984
-[14:52:47] [INFO] TRANSFORM| (3e) Bukti isolasi raw: raw_accidents=266,656 baris & raw_nhtsa_api_cases=8,798 baris tetap utuh!
-[14:52:53] [INFO] INTEGRASI| Ekspor dataset hasil transformasi: transformed_dataset.csv (266,656), nhtsa_api_cases.csv (8,779)
-[14:52:53] [INFO] === ELT PIPELINE SELESAI DALAM 46.98 DETIK ===
-[14:52:54] [INFO] TESTING  | Semua pengujian ELT (Extract -> Load Raw -> Transform SQL -> End-to-End) berstatus Berhasil!
+=== LOG EKSEKUSI AKTUAL ELT PIPELINE (MINGGU 11 — KELOMPOK 8) ===
+Arsitektur : Apache Airflow 2.10.2 (100.110.57.7) -> Airbyte Cloud -> Supabase PostgreSQL (raw JSONB -> dbt -> analytics)
+Project    : faridys28@gmail.com's Project (ref: oijoxqstduwxbjlwcjqt | aws-1-ap-southeast-2.pooler.supabase.com:5432)
+DAG ID     : nhtsa_elt_airbyte_dbt_pipeline
+Run ID     : manual__2026-11-28T15:22:31.326207+00:00
+Status     : success (Queued 15:22:31 UTC | Started 15:22:32 UTC | Ended 15:26:33 UTC | Duration 00:04:00)
+
+[15:22:34 UTC] [TASK 1] trigger_airbyte_nhtsa_api -> START
+[15:22:34 UTC] [TASK 2] trigger_airbyte_kaggle_accidents -> START
+[15:22:34 UTC] [AIRBYTE] Sync connection 0a3a8e3f-cdb3-45e5-80f5-99b5dd95d7a0 (NHTSA Crash API Raw JSON) -> job_id=117831569
+[15:22:34 UTC] [AIRBYTE] Sync connection 924677f4-76ad-470a-a551-90f0baa2ceb7 (Kaggle US Accidents 2020-2024 Raw) -> job_id=117831568
+[15:24:09 UTC] [AIRBYTE] Sync NHTSA Crash API Raw JSON SUCCEEDED! (job_id=117831569 -> raw.raw_raw__stream_nhtsa_api_cases_raw)
+[15:24:25 UTC] [AIRBYTE] Sync Kaggle US Accidents Raw SUCCEEDED! (job_id=117831568 -> raw.raw_raw__stream_accidents_raw)
+
+[15:24:26 UTC] [TASK 3] verify_raw_layer_in_supabase -> START
+[15:24:29 UTC] [RAW GATE] raw.raw_raw__stream_accidents_raw=266,656 rows | raw.raw_raw__stream_nhtsa_api_cases_raw=1 payload (8,798 items)
+[15:24:29 UTC] [TASK 3] verify_raw_layer_in_supabase -> SUCCESS
+
+[15:24:30 UTC] [TASK 4] dbt_seed_and_run -> START (dbt=1.13.0-b1, postgres=1.11.0, target='prod', threads=2)
+[15:24:52 UTC] [DBT SEED] 1 of 1 START seed file raw.nhtsa_states
+[15:24:54 UTC] [DBT SEED] 1 of 1 OK loaded seed file raw.nhtsa_states [INSERT 53 in 2.44s] -> PASS=1 WARN=0 ERROR=0
+[15:25:11 UTC] [DBT RUN] 1 of 4 START sql view model staging.stg_accidents
+[15:25:11 UTC] [DBT RUN] 2 of 4 START sql view model staging.stg_nhtsa_api_cases
+[15:25:14 UTC] [DBT RUN] 2 of 4 OK created sql view model staging.stg_nhtsa_api_cases [CREATE VIEW in 2.77s]
+[15:25:14 UTC] [DBT RUN] 1 of 4 OK created sql view model staging.stg_accidents [CREATE VIEW in 2.77s]
+[15:25:14 UTC] [DBT RUN] 3 of 4 START sql table model analytics.accidents
+[15:25:41 UTC] [DBT RUN] 3 of 4 OK created sql table model analytics.accidents [SELECT 266656 in 27.02s]
+[15:25:41 UTC] [DBT RUN] 4 of 4 START sql table model analytics.nhtsa_api_cases
+[15:25:45 UTC] [DBT RUN] 4 of 4 OK created sql table model analytics.nhtsa_api_cases [SELECT 8779 in 4.49s]
+[15:25:47 UTC] [DBT RUN] Finished running 2 table models, 2 view models in 46.88s -> PASS=4 WARN=0 ERROR=0
+[15:25:47 UTC] [TASK 4] dbt_seed_and_run -> SUCCESS
+
+[15:25:49 UTC] [TASK 5] dbt_test_and_audit -> START
+[15:26:29 UTC] [DBT TEST] Finished running 23 data tests in 35.51s -> Done. PASS=23 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=23
+[15:26:32 UTC] [AUDIT] raw.accidents=266,656 (utuh) -> analytics.accidents=266,656 | raw.nhtsa_api_cases=8,798 items (utuh) -> analytics.nhtsa_api_cases=8,779
+[15:26:32 UTC] [TASK 5] dbt_test_and_audit -> SUCCESS
+
+[SUPABASE SQL VERIFICATION]
+- db_size               : 315 MB
+- sum_severity          : 576217
+- weather_groups        : 7
+- sum_st_case           : 2269732984
+- sentinel_dates_in_raw : 11 (utuh di raw)
+- bad_dates_analytics   : 0 (tersaring di analytics)

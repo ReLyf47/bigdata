@@ -16,11 +16,11 @@ import pandas as pd
 from sqlalchemy import create_engine, text
 
 # Default configuration for Kelompok 8 Supabase project
-DEFAULT_HOST = "aws-0-ap-southeast-1.pooler.supabase.com"
+DEFAULT_HOST = "aws-1-ap-southeast-2.pooler.supabase.com"
 DEFAULT_PORT = 5432
-DEFAULT_USER = "postgres.ywzjxhdulvltjmuohagu"
+DEFAULT_USER = "postgres.oijoxqstduwxbjlwcjqt"
 DEFAULT_DB = "postgres"
-PROJECT_REF = "ywzjxhdulvltjmuohagu"
+PROJECT_REF = "oijoxqstduwxbjlwcjqt"
 
 def main():
     parser = argparse.ArgumentParser(description="Upload transformed data to Supabase PostgreSQL.")

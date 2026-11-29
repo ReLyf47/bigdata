@@ -58,20 +58,24 @@ bigdata/
 │       │   ├── BigData.SemanticModel/
 │       │   └── README.md
 │       └── Tugas_Minggu10_Kelompok8.zip
-└── minggu11/
-    ├── README_ELT_SUPABASE.md         # Panduan eksekusi ELT (lokal & Supabase)
-    ├── Tugas_Minggu11_Kelompok8/      # Luaran tugas ELT siap dikumpulkan
-    │   ├── Source_Code/ELT_Pipeline.ipynb
-    │   ├── Source_Code/postgres_elt_transform.sql
-    │   ├── Dataset/raw_dataset.csv            (266,656 baris raw)
-    │   ├── Dataset/raw_nhtsa_api_cases.csv    (8,798 baris API raw)
-    │   ├── Dataset/transformed_dataset.csv    (266,656 baris analytics)
-    │   ├── Dataset/nhtsa_api_cases.csv        (8,779 baris analytics)
-    │   ├── Dataset/supabase_local.db          (SQLite raw_* & analytics_*)
-    │   ├── Documentation/Dokumentasi_ELT.pdf & .docx
-    │   ├── Documentation/elt_metrics.json
-    │   └── Screenshots/01_extract.png ... 07_diagram_implementation.png
-    └── Tugas_Minggu11_Kelompok8.zip
+│   └── minggu11/
+│       ├── README_ELT_SUPABASE.md         # Panduan eksekusi ELT live (Airbyte, Supabase, dbt, Airflow)
+│       ├── Tugas_Minggu11_Kelompok8/      # Luaran tugas ELT siap dikumpulkan
+│       │   ├── Source_Code/ELT_Pipeline.ipynb
+│       │   ├── Source_Code/postgres_elt_transform.sql
+│       │   ├── Source_Code/powerbi_analytics_query.pq
+│       │   ├── Source_Code/airflow_dags/nhtsa_elt_dag.py
+│       │   ├── Source_Code/dbt_nhtsa/     # Proyek dbt-postgres (seed, staging, marts, tests)
+│       │   ├── Source_Code/server_infra/  # Dockerfile & docker-compose.yaml (Airflow + dbt)
+│       │   ├── Dataset/raw_dataset.csv            (266,656 baris raw)
+│       │   ├── Dataset/raw_nhtsa_api_cases.csv    (8,798 baris API raw)
+│       │   ├── Dataset/transformed_dataset.csv    (266,656 baris analytics)
+│       │   ├── Dataset/nhtsa_api_cases.csv        (8,779 baris analytics)
+│       │   ├── Dataset/supabase_local.db          (Cermin SQLite raw_* & analytics_*)
+│       │   ├── Documentation/Dokumentasi_ELT.pdf & .docx
+│       │   ├── Documentation/elt_metrics.json
+│       │   └── Screenshots/01_extract_airbyte_sources.png ... 09_diagram_implementation.png
+│       └── Tugas_Minggu11_Kelompok8.zip
 ```
 
 ---
@@ -85,12 +89,12 @@ git pull origin main
 ```
 
 ### 2. Kredensial Supabase PostgreSQL Cloud (Live)
-- **Host (Session Pooler)**: `aws-0-ap-southeast-1.pooler.supabase.com`
+- **Host (Session Pooler)**: `aws-1-ap-southeast-2.pooler.supabase.com`
 - **Port**: `5432`
 - **Database**: `postgres`
-- **User Name**: `postgres.ywzjxhdulvltjmuohagu`
-- **Tabel Target**: `public.nhtsa_crash_analytics` (atau `analytics.accidents`)
-- **Project URL**: `https://ywzjxhdulvltjmuohagu.supabase.co`
+- **User Name**: `postgres.oijoxqstduwxbjlwcjqt`
+- **Tabel Target**: `analytics.accidents` & `analytics.nhtsa_api_cases` (ELT Minggu 11), atau `public.nhtsa_crash_analytics` (ETL Minggu 10)
+- **Project URL**: `https://oijoxqstduwxbjlwcjqt.supabase.co`
 
 ### 3. Memuat Data ke Supabase Cloud (Opsional)
 Jika tabel di Supabase belum terisi data:
@@ -102,8 +106,8 @@ python src/etl/load_supabase.py --password PASSWORD_DATABASE_SUPABASE_ANDA
 ### 4. Setup Power BI Desktop di Windows
 1. Buka **Power BI Desktop** (unduh gratis dari Microsoft Store).
 2. Klik **Get Data** $\rightarrow$ **PostgreSQL database** $\rightarrow$ **Connect**.
-3. Masukkan Host: `aws-0-ap-southeast-1.pooler.supabase.com`, Database: `postgres`, Mode: `Import`.
-4. Pada tab **Database**, masukkan User: `postgres.ywzjxhdulvltjmuohagu` dan password database Supabase Anda.
+3. Masukkan Host: `aws-1-ap-southeast-2.pooler.supabase.com`, Database: `postgres`, Mode: `Import`.
+4. Pada tab **Database**, masukkan User: `postgres.oijoxqstduwxbjlwcjqt` dan password database Supabase Anda, lalu pilih tabel dari skema `analytics` (`analytics.accidents` & `analytics.nhtsa_api_cases`).
    *(Alternatif direct file: Klik Get Data $\rightarrow$ Text/CSV $\rightarrow$ pilih `Dataset/transformed_dataset.csv`)*.
 5. Susun komponen dashboard:
    - **3 KPI Cards**: Total Kasus (Distinct ID), Rata-rata Durasi (Menit), Kasus Parah (Severity 4).
