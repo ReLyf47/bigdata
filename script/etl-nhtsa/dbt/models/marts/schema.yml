@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: accidents
+    description: "Cleaned, standardized, and enriched US traffic accident records (2020-2024) transformed in-database by dbt from Airbyte raw JSONB."
+    columns:
+      - name: '"ID"'
+        tests:
+          - unique
+          - not_null
+      - name: '"Severity"'
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4]
+              quote: false
+      - name: '"Is_Weekend"'
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+      - name: '"Weather_Group"'
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Clear', 'Cloudy', 'Fog/Haze', 'Other', 'Rain', 'Snow/Ice', 'Storm']
+      - name: '"State"'
+        tests:
+          - not_null
+          - relationships:
+              to: ref('nhtsa_states')
+              field: '"State"'
+      - name: '"Accident_Date"'
+        tests:
+          - not_null
+      - name: '"Duration_Minutes"'
+        tests:
+          - not_null
+
+  - name: nhtsa_api_cases
+    description: "Cleaned NHTSA CrashAPI fatal cases (2020-2024) unnested from Airbyte raw JSONB Results array, with sentinel dates and invalid metrics removed."
+    columns:
+      - name: '"St_Case"'
+        tests:
+          - not_null
+      - name: '"State"'
+        tests:
+          - not_null
+          - relationships:
+              to: ref('nhtsa_states')
+              field: '"State"'
+      - name: '"CountyName"'
+        tests:
+          - not_null
+      - name: '"Crash_Date"'
+        tests:
+          - not_null
+      - name: '"Fatals"'
+        tests:
+          - not_null
+      - name: '"Persons"'
+        tests:
+          - not_null
+      - name: '"TotalVehicles"'
+        tests:
+          - not_null
+      - name: '"NHTSA_Region"'
+        tests:
+          - not_null
+      - name: '"Fatality_Risk_Tier"'
+        tests:
+          - not_null

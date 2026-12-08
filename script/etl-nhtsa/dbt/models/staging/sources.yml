@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw JSONB landing tables synced by Airbyte Cloud into Supabase schema `raw` without cleaning."
+    schema: raw
+    tables:
+      - name: raw_raw__stream_accidents_raw
+        description: "266,656 raw US Accidents JSONB payloads loaded by Airbyte."
+      - name: raw_raw__stream_nhtsa_api_cases_raw
+        description: "Raw NHTSA CrashAPI GetCaseList JSONB payload containing 8,798 crash items in Results array."

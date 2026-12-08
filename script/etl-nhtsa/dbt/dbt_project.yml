@@ -1,0 +1,35 @@
+name: 'nhtsa_elt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'nhtsa_elt'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  nhtsa_elt:
+    +schema: raw
+    nhtsa_states:
+      +column_types:
+        State: varchar(4)
+        NHTSA_State_ID: integer
+        NHTSA_State_Name: varchar(64)
+        NHTSA_Region: varchar(32)
+
+models:
+  nhtsa_elt:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: analytics
+      +materialized: table

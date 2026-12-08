@@ -1,0 +1,29 @@
+[2026-11-28T15:22:33.124+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-28T15:22:33.158+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nhtsa_elt_airbyte_dbt_pipeline.trigger_airbyte_kaggle_accidents manual__2026-11-28T15:22:31.326207+00:00 [queued]>
+[2026-11-28T15:22:33.166+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nhtsa_elt_airbyte_dbt_pipeline.trigger_airbyte_kaggle_accidents manual__2026-11-28T15:22:31.326207+00:00 [queued]>
+[2026-11-28T15:22:33.167+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-11-28T15:22:33.257+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): trigger_airbyte_kaggle_accidents> on 2026-11-28 15:22:31.326207+00:00
+[2026-11-28T15:22:33.265+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'nhtsa_elt_airbyte_dbt_pipeline', 'trigger_airbyte_kaggle_accidents', 'manual__2026-11-28T15:22:31.326207+00:00', '--job-id', '64', '--raw', '--subdir', 'DAGS_FOLDER/nhtsa_elt_dag.py', '--cfg-path', '/tmp/tmpt5414mca']
+[2026-11-28T15:22:33.268+0000] {standard_task_runner.py:105} INFO - Job 64: Subtask trigger_airbyte_kaggle_accidents
+[2026-11-28T15:22:33.269+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1607) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-28T15:22:33.270+0000] {standard_task_runner.py:72} INFO - Started process 1610 to run task
+[2026-11-28T15:22:33.380+0000] {task_command.py:467} INFO - Running <TaskInstance: nhtsa_elt_airbyte_dbt_pipeline.trigger_airbyte_kaggle_accidents manual__2026-11-28T15:22:31.326207+00:00 [running]> on host 82f91d197c2d
+[2026-11-28T15:22:33.576+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='kelompok8_bigdata' AIRFLOW_CTX_DAG_ID='nhtsa_elt_airbyte_dbt_pipeline' AIRFLOW_CTX_TASK_ID='trigger_airbyte_kaggle_accidents' AIRFLOW_CTX_EXECUTION_DATE='2026-11-28T15:22:31.326207+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-28T15:22:31.326207+00:00'
+[2026-11-28T15:22:33.577+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-11-28T15:22:34.427+0000] {logging_mixin.py:190} INFO - [AIRBYTE] Memicu sync untuk Kaggle US Accidents Raw (connection_id=924677f4-76ad-470a-a551-90f0baa2ceb7) ...
+[2026-11-28T15:22:36.315+0000] {logging_mixin.py:190} INFO - [AIRBYTE] Sync dimulai | job_id=117831568
+[2026-11-28T15:22:36.609+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=running
+[2026-11-28T15:22:52.140+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=running
+[2026-11-28T15:23:07.615+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=running
+[2026-11-28T15:23:23.145+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=running
+[2026-11-28T15:23:38.628+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=running
+[2026-11-28T15:23:54.139+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=running
+[2026-11-28T15:24:09.603+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=running
+[2026-11-28T15:24:25.101+0000] {logging_mixin.py:190} INFO - [AIRBYTE] job_id=117831568 | status=succeeded
+[2026-11-28T15:24:25.102+0000] {logging_mixin.py:190} INFO - [AIRBYTE] Sync Kaggle US Accidents Raw SUCCEEDED!
+[2026-11-28T15:24:25.102+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-11-28T15:24:25.117+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-11-28T15:24:25.117+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=nhtsa_elt_airbyte_dbt_pipeline, task_id=trigger_airbyte_kaggle_accidents, run_id=manual__2026-11-28T15:22:31.326207+00:00, execution_date=20261128T152231, start_date=20261128T152233, end_date=20261128T152425
+[2026-11-28T15:24:25.184+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-28T15:24:25.215+0000] {taskinstance.py:3900} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-28T15:24:25.244+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
