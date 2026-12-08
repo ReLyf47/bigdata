@@ -1,0 +1,35 @@
+digraph Pipeline {
+    graph [rankdir=TB, bgcolor="white", margin=0.06, pad=0.06, nodesep=0.34, ranksep=0.40];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+          margin="0.16,0.105", color="#BCCBDD", fillcolor="#F2F6FA", fontcolor="#172839"];
+    edge [color="#637B93", arrowsize=0.7, penwidth=1.15];
+
+    kaggle [label="Kaggle US Accidents\nArsip CSV asli"];
+    nhtsa [label="NHTSA Crash API\nSnapshot respons JSON"];
+    snapshot [label="Snapshot eksperimen\nCSV sampel tetap + JSON utuh", fillcolor="#E4EDF8"];
+    extract [label="Extract: salin file, catat metadata dan checksum", fillcolor="#E4EDF8"];
+    lake_etl [label="Data lake ETL\nCSV + JSON mentah"];
+    lake_elt [label="Data lake ELT\nCSV + JSON mentah"];
+    pandas [label="Transform ETL\nPandas: bersihkan, join, buat fitur", fillcolor="#DFF3EA", color="#91C2AE"];
+    raw [label="Load ELT ke SQLite\nraw_accidents + raw_nhtsa", fillcolor="#FFF0DB", color="#D7AF78"];
+    etl [label="Load ETL ke SQLite\nFakta + 3 dimensi", fillcolor="#DFF3EA", color="#91C2AE"];
+    sql [label="Transform ELT di SQLite\nSQL: bersihkan, join, buat fitur", fillcolor="#FFF0DB", color="#D7AF78"];
+    elt [label="Warehouse ELT (SQLite)\nFakta + 3 dimensi + view", fillcolor="#FFF0DB", color="#D7AF78"];
+    compare [label="Verifikasi warehouse\nAturan mutu + perbandingan per baris", fillcolor="#E4EDF8"];
+    dashboard [label="Apache Superset\nKPI, tren, distribusi, filter", fillcolor="#E4EDF8"];
+
+    {rank=same; kaggle; nhtsa;}
+    kaggle -> snapshot;
+    nhtsa -> snapshot;
+    snapshot -> extract;
+    extract -> {lake_etl lake_elt};
+    {rank=same; lake_etl; lake_elt;}
+    lake_etl -> pandas -> etl;
+    lake_elt -> raw -> sql -> elt;
+    {rank=same; pandas; raw;}
+    {rank=same; etl; sql;}
+    {rank=same; compare; dashboard;}
+    etl -> compare;
+    elt -> compare;
+    elt -> dashboard;
+}

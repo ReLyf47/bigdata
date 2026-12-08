@@ -1,0 +1,58 @@
+{
+  "alat": "Apache Superset 6.1.0 + Chromium",
+  "dashboard": "/superset/dashboard/tubes-mobilitas/",
+  "warehouse": "../runtime/elt.sqlite",
+  "view": "dashboard_accidents",
+  "koneksi_read_only": "Lulus, operasi tulis ditolak oleh SQLite",
+  "browser_errors": [],
+  "baseline": {
+    "filter_ui": {},
+    "respon_chart_http_200": 6,
+    "semua_hasil_visual_sama_dengan_sql": true,
+    "kpi": {
+      "jumlah": 296799,
+      "durasi_rerata_menit": 636.767821,
+      "persentase_tingkat_4": 2.386464
+    },
+    "jumlah_bulan": 39,
+    "distribusi_tingkat_dampak": {
+      "2": 259863,
+      "3": 25730,
+      "4": 7083,
+      "1": 4123
+    },
+    "negara_bagian_teratas": {
+      "CA": 67270,
+      "FL": 41085,
+      "TX": 17862,
+      "SC": 14701,
+      "VA": 14044,
+      "NY": 13193,
+      "PA": 13001,
+      "NC": 11963,
+      "MN": 7987,
+      "TN": 6880
+    }
+  },
+  "filtered": {
+    "filter_ui": {
+      "crash_year": 2022,
+      "state_code": "CA",
+      "severity": 4
+    },
+    "respon_chart_http_200": 6,
+    "semua_hasil_visual_sama_dengan_sql": true,
+    "kpi": {
+      "jumlah": 202,
+      "durasi_rerata_menit": 1041.679538,
+      "persentase_tingkat_4": 100.0
+    },
+    "jumlah_bulan": 12,
+    "distribusi_tingkat_dampak": {
+      "4": 202
+    },
+    "negara_bagian_teratas": {
+      "CA": 202
+    }
+  }
+}

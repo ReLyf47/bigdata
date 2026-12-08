@@ -1,0 +1,1552 @@
+{
+  "completed_at": "2026-12-08T07:38:22+07:00",
+  "environment": {
+    "python": "3.12.13",
+    "sqlite": "3.53.1",
+    "pandas": "2.3.3",
+    "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44"
+  },
+  "input_snapshot": {
+    "archive": {
+      "file": "us-accidents.zip",
+      "csv_member": "US_Accidents_March23.csv",
+      "member_crc32": "cd0649e0",
+      "rows_by_year": {
+        "2016": 410821,
+        "2017": 718093,
+        "2022": 1762452,
+        "2021": 1563753,
+        "2020": 1178913,
+        "2019": 954303,
+        "2018": 893426,
+        "2023": 246633
+      }
+    },
+    "sample": {
+      "method": "Start_Time year 2020\u20132023; crc32(ID) % 16 == 0",
+      "rows_by_year_before_replay": {
+        "2022": 110076,
+        "2021": 97720,
+        "2020": 73649,
+        "2023": 15354
+      },
+      "replayed_original_rows": 128,
+      "sources": [
+        {
+          "file": "us_accidents_sample.csv",
+          "rows": 296927,
+          "columns": 46,
+          "fields": [
+            "ID",
+            "Source",
+            "Severity",
+            "Start_Time",
+            "End_Time",
+            "Start_Lat",
+            "Start_Lng",
+            "End_Lat",
+            "End_Lng",
+            "Distance(mi)",
+            "Description",
+            "Street",
+            "City",
+            "County",
+            "State",
+            "Zipcode",
+            "Country",
+            "Timezone",
+            "Airport_Code",
+            "Weather_Timestamp",
+            "Temperature(F)",
+            "Wind_Chill(F)",
+            "Humidity(%)",
+            "Pressure(in)",
+            "Visibility(mi)",
+            "Wind_Direction",
+            "Wind_Speed(mph)",
+            "Precipitation(in)",
+            "Weather_Condition",
+            "Amenity",
+            "Bump",
+            "Crossing",
+            "Give_Way",
+            "Junction",
+            "No_Exit",
+            "Railway",
+            "Roundabout",
+            "Station",
+            "Stop",
+            "Traffic_Calming",
+            "Traffic_Signal",
+            "Turning_Loop",
+            "Sunrise_Sunset",
+            "Civil_Twilight",
+            "Nautical_Twilight",
+            "Astronomical_Twilight"
+          ],
+          "bytes": 122079516,
+          "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493"
+        },
+        {
+          "file": "nhtsa_api_live.json",
+          "rows": 8798,
+          "columns": 9,
+          "fields": [
+            "CountyName",
+            "CrashDate",
+            "Fatals",
+            "Peds",
+            "Persons",
+            "St_Case",
+            "State",
+            "StateName",
+            "TotalVehicles"
+          ],
+          "bytes": 1677560,
+          "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "etl": [
+      {
+        "extract": [
+          {
+            "source": "Kaggle US Accidents (CSV)",
+            "status": "ok",
+            "file": "us_accidents_sample.csv",
+            "rows": 296927,
+            "columns": 46,
+            "fields": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "bytes": 122079516,
+            "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493",
+            "seconds": 1.95577
+          },
+          {
+            "source": "NHTSA Crash API (snapshot JSON)",
+            "status": "ok",
+            "file": "nhtsa_api_live.json",
+            "rows": 8798,
+            "columns": 9,
+            "fields": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "bytes": 1677560,
+            "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589",
+            "seconds": 0.033721
+          }
+        ],
+        "transform": {
+          "nhtsa_raw_rows": 8798,
+          "nhtsa_invalid_required": 11,
+          "nhtsa_duplicate_keys": 0,
+          "nhtsa_valid_rows": 8787,
+          "kaggle_raw_rows": 296927,
+          "kaggle_invalid_required": 0,
+          "kaggle_duplicate_ids": 128,
+          "kaggle_kept_rows": 296799,
+          "end_time_repaired_rows": 0,
+          "weather_unknown_rows": 6785,
+          "nhtsa_matched_rows": 18059,
+          "distance_imputed_rows": 0,
+          "temperature_imputed_rows": 6729,
+          "distance_iqr_clipped_rows": 30554,
+          "temperature_iqr_clipped_rows": 1642,
+          "distance_iqr": {
+            "imputed_rows": 0,
+            "clipped_rows": 30554,
+            "q1": 0.0,
+            "median": 0.142,
+            "q3": 0.763,
+            "lower_fence": -1.1445,
+            "upper_fence": 1.9075000000000002
+          },
+          "temperature_iqr": {
+            "imputed_rows": 6729,
+            "clipped_rows": 1642,
+            "q1": 48.0,
+            "median": 63.0,
+            "q3": 76.0,
+            "lower_fence": 6.0,
+            "upper_fence": 118.0
+          }
+        },
+        "load": {
+          "table": "fact_accident",
+          "rows": 296799,
+          "columns": 18,
+          "status": "ok",
+          "seconds": 2.50955
+        },
+        "validation": {
+          "uniqueness": {
+            "passed": true,
+            "duplicate_pk_rows": 0
+          },
+          "null_check": {
+            "passed": true,
+            "required_null_rows": 0,
+            "partial_nhtsa_rows": 0,
+            "nhtsa_uncovered_rows": 278740
+          },
+          "range_check": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "datatype_consistency": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "referential_integrity": {
+            "passed": true,
+            "fk_violations": 0,
+            "joined_rows": 296799,
+            "sqlite": "ok"
+          },
+          "distribution": {
+            "passed": true,
+            "severity_counts": {
+              "1": 4123,
+              "2": 259863,
+              "3": 25730,
+              "4": 7083
+            },
+            "states": 49,
+            "months": 39,
+            "nhtsa_covered_rows": 18059
+          },
+          "minimum_size": {
+            "passed": true,
+            "rows": 296799,
+            "columns": 18
+          },
+          "derived_features": {
+            "passed": true,
+            "invalid_rows": 0
+          }
+        },
+        "seconds": {
+          "extract": 1.989548,
+          "transform": 5.137786,
+          "load": 2.50955,
+          "total": 9.636884
+        },
+        "database_bytes": 54194176,
+        "repetition": 1,
+        "benchmark_order": 1
+      },
+      {
+        "extract": [
+          {
+            "source": "Kaggle US Accidents (CSV)",
+            "status": "ok",
+            "file": "us_accidents_sample.csv",
+            "rows": 296927,
+            "columns": 46,
+            "fields": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "bytes": 122079516,
+            "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493",
+            "seconds": 3.171167
+          },
+          {
+            "source": "NHTSA Crash API (snapshot JSON)",
+            "status": "ok",
+            "file": "nhtsa_api_live.json",
+            "rows": 8798,
+            "columns": 9,
+            "fields": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "bytes": 1677560,
+            "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589",
+            "seconds": 0.034967
+          }
+        ],
+        "transform": {
+          "nhtsa_raw_rows": 8798,
+          "nhtsa_invalid_required": 11,
+          "nhtsa_duplicate_keys": 0,
+          "nhtsa_valid_rows": 8787,
+          "kaggle_raw_rows": 296927,
+          "kaggle_invalid_required": 0,
+          "kaggle_duplicate_ids": 128,
+          "kaggle_kept_rows": 296799,
+          "end_time_repaired_rows": 0,
+          "weather_unknown_rows": 6785,
+          "nhtsa_matched_rows": 18059,
+          "distance_imputed_rows": 0,
+          "temperature_imputed_rows": 6729,
+          "distance_iqr_clipped_rows": 30554,
+          "temperature_iqr_clipped_rows": 1642,
+          "distance_iqr": {
+            "imputed_rows": 0,
+            "clipped_rows": 30554,
+            "q1": 0.0,
+            "median": 0.142,
+            "q3": 0.763,
+            "lower_fence": -1.1445,
+            "upper_fence": 1.9075000000000002
+          },
+          "temperature_iqr": {
+            "imputed_rows": 6729,
+            "clipped_rows": 1642,
+            "q1": 48.0,
+            "median": 63.0,
+            "q3": 76.0,
+            "lower_fence": 6.0,
+            "upper_fence": 118.0
+          }
+        },
+        "load": {
+          "table": "fact_accident",
+          "rows": 296799,
+          "columns": 18,
+          "status": "ok",
+          "seconds": 2.833059
+        },
+        "validation": {
+          "uniqueness": {
+            "passed": true,
+            "duplicate_pk_rows": 0
+          },
+          "null_check": {
+            "passed": true,
+            "required_null_rows": 0,
+            "partial_nhtsa_rows": 0,
+            "nhtsa_uncovered_rows": 278740
+          },
+          "range_check": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "datatype_consistency": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "referential_integrity": {
+            "passed": true,
+            "fk_violations": 0,
+            "joined_rows": 296799,
+            "sqlite": "ok"
+          },
+          "distribution": {
+            "passed": true,
+            "severity_counts": {
+              "1": 4123,
+              "2": 259863,
+              "3": 25730,
+              "4": 7083
+            },
+            "states": 49,
+            "months": 39,
+            "nhtsa_covered_rows": 18059
+          },
+          "minimum_size": {
+            "passed": true,
+            "rows": 296799,
+            "columns": 18
+          },
+          "derived_features": {
+            "passed": true,
+            "invalid_rows": 0
+          }
+        },
+        "seconds": {
+          "extract": 3.206207,
+          "transform": 5.719226,
+          "load": 2.833059,
+          "total": 11.758492
+        },
+        "database_bytes": 54194176,
+        "repetition": 2,
+        "benchmark_order": 2
+      },
+      {
+        "extract": [
+          {
+            "source": "Kaggle US Accidents (CSV)",
+            "status": "ok",
+            "file": "us_accidents_sample.csv",
+            "rows": 296927,
+            "columns": 46,
+            "fields": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "bytes": 122079516,
+            "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493",
+            "seconds": 2.424958
+          },
+          {
+            "source": "NHTSA Crash API (snapshot JSON)",
+            "status": "ok",
+            "file": "nhtsa_api_live.json",
+            "rows": 8798,
+            "columns": 9,
+            "fields": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "bytes": 1677560,
+            "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589",
+            "seconds": 0.094896
+          }
+        ],
+        "transform": {
+          "nhtsa_raw_rows": 8798,
+          "nhtsa_invalid_required": 11,
+          "nhtsa_duplicate_keys": 0,
+          "nhtsa_valid_rows": 8787,
+          "kaggle_raw_rows": 296927,
+          "kaggle_invalid_required": 0,
+          "kaggle_duplicate_ids": 128,
+          "kaggle_kept_rows": 296799,
+          "end_time_repaired_rows": 0,
+          "weather_unknown_rows": 6785,
+          "nhtsa_matched_rows": 18059,
+          "distance_imputed_rows": 0,
+          "temperature_imputed_rows": 6729,
+          "distance_iqr_clipped_rows": 30554,
+          "temperature_iqr_clipped_rows": 1642,
+          "distance_iqr": {
+            "imputed_rows": 0,
+            "clipped_rows": 30554,
+            "q1": 0.0,
+            "median": 0.142,
+            "q3": 0.763,
+            "lower_fence": -1.1445,
+            "upper_fence": 1.9075000000000002
+          },
+          "temperature_iqr": {
+            "imputed_rows": 6729,
+            "clipped_rows": 1642,
+            "q1": 48.0,
+            "median": 63.0,
+            "q3": 76.0,
+            "lower_fence": 6.0,
+            "upper_fence": 118.0
+          }
+        },
+        "load": {
+          "table": "fact_accident",
+          "rows": 296799,
+          "columns": 18,
+          "status": "ok",
+          "seconds": 2.726751
+        },
+        "validation": {
+          "uniqueness": {
+            "passed": true,
+            "duplicate_pk_rows": 0
+          },
+          "null_check": {
+            "passed": true,
+            "required_null_rows": 0,
+            "partial_nhtsa_rows": 0,
+            "nhtsa_uncovered_rows": 278740
+          },
+          "range_check": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "datatype_consistency": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "referential_integrity": {
+            "passed": true,
+            "fk_violations": 0,
+            "joined_rows": 296799,
+            "sqlite": "ok"
+          },
+          "distribution": {
+            "passed": true,
+            "severity_counts": {
+              "1": 4123,
+              "2": 259863,
+              "3": 25730,
+              "4": 7083
+            },
+            "states": 49,
+            "months": 39,
+            "nhtsa_covered_rows": 18059
+          },
+          "minimum_size": {
+            "passed": true,
+            "rows": 296799,
+            "columns": 18
+          },
+          "derived_features": {
+            "passed": true,
+            "invalid_rows": 0
+          }
+        },
+        "seconds": {
+          "extract": 2.519949,
+          "transform": 5.35454,
+          "load": 2.726751,
+          "total": 10.60124
+        },
+        "database_bytes": 54194176,
+        "repetition": 3,
+        "benchmark_order": 1
+      }
+    ],
+    "elt": [
+      {
+        "extract": [
+          {
+            "source": "Kaggle US Accidents (CSV)",
+            "status": "ok",
+            "file": "us_accidents_sample.csv",
+            "rows": 296927,
+            "columns": 46,
+            "fields": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "bytes": 122079516,
+            "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493",
+            "seconds": 1.80859
+          },
+          {
+            "source": "NHTSA Crash API (snapshot JSON)",
+            "status": "ok",
+            "file": "nhtsa_api_live.json",
+            "rows": 8798,
+            "columns": 9,
+            "fields": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "bytes": 1677560,
+            "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589",
+            "seconds": 0.023889
+          }
+        ],
+        "load": {
+          "accidents": {
+            "table": "raw_accidents",
+            "format": "CSV",
+            "rows": 296927,
+            "stored_rows": 296927,
+            "columns": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "columns_count": 46,
+            "size_bytes": 122079516
+          },
+          "nhtsa": {
+            "table": "raw_nhtsa",
+            "format": "JSON",
+            "rows": 8798,
+            "stored_rows": 1,
+            "columns": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "columns_count": 9,
+            "size_bytes": 1677560
+          },
+          "status": "ok",
+          "seconds": 2.855665
+        },
+        "transform": {
+          "kaggle_raw_rows": 296927,
+          "kaggle_invalid_required": 0,
+          "kaggle_duplicate_ids": 128,
+          "kaggle_kept_rows": 296799,
+          "nhtsa_raw_rows": 8798,
+          "nhtsa_invalid_required": 11,
+          "nhtsa_duplicate_keys": 0,
+          "nhtsa_valid_rows": 8787,
+          "end_time_repaired_rows": 0,
+          "distance_imputed_rows": 0,
+          "temperature_imputed_rows": 6729,
+          "weather_unknown_rows": 6785,
+          "distance_iqr_clipped_rows": 30554,
+          "temperature_iqr_clipped_rows": 1642,
+          "nhtsa_matched_rows": 18059,
+          "distance_iqr": {
+            "q1": 0.0,
+            "median": 0.142,
+            "q3": 0.763,
+            "lower_fence": -1.1445,
+            "upper_fence": 1.9075,
+            "imputed_rows": 0,
+            "clipped_rows": 30554
+          },
+          "temperature_iqr": {
+            "q1": 48.0,
+            "median": 63.0,
+            "q3": 76.0,
+            "lower_fence": 6.0,
+            "upper_fence": 118.0,
+            "imputed_rows": 6729,
+            "clipped_rows": 1642
+          }
+        },
+        "validation": {
+          "uniqueness": {
+            "passed": true,
+            "duplicate_pk_rows": 0
+          },
+          "null_check": {
+            "passed": true,
+            "required_null_rows": 0,
+            "partial_nhtsa_rows": 0,
+            "nhtsa_uncovered_rows": 278740
+          },
+          "range_check": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "datatype_consistency": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "referential_integrity": {
+            "passed": true,
+            "fk_violations": 0,
+            "joined_rows": 296799,
+            "sqlite": "ok"
+          },
+          "distribution": {
+            "passed": true,
+            "severity_counts": {
+              "1": 4123,
+              "2": 259863,
+              "3": 25730,
+              "4": 7083
+            },
+            "states": 49,
+            "months": 39,
+            "nhtsa_covered_rows": 18059
+          },
+          "minimum_size": {
+            "passed": true,
+            "rows": 296799,
+            "columns": 18
+          },
+          "derived_features": {
+            "passed": true,
+            "invalid_rows": 0
+          }
+        },
+        "raw_validation": {
+          "csv_rows_compared": 296927,
+          "csv_columns_compared": 46,
+          "json_byte_exact": true
+        },
+        "seconds": {
+          "extract": 1.832567,
+          "load": 2.855665,
+          "transform": 11.355696,
+          "total": 16.043928
+        },
+        "database_bytes": 188465152,
+        "repetition": 1,
+        "benchmark_order": 2
+      },
+      {
+        "extract": [
+          {
+            "source": "Kaggle US Accidents (CSV)",
+            "status": "ok",
+            "file": "us_accidents_sample.csv",
+            "rows": 296927,
+            "columns": 46,
+            "fields": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "bytes": 122079516,
+            "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493",
+            "seconds": 2.421514
+          },
+          {
+            "source": "NHTSA Crash API (snapshot JSON)",
+            "status": "ok",
+            "file": "nhtsa_api_live.json",
+            "rows": 8798,
+            "columns": 9,
+            "fields": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "bytes": 1677560,
+            "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589",
+            "seconds": 0.06378
+          }
+        ],
+        "load": {
+          "accidents": {
+            "table": "raw_accidents",
+            "format": "CSV",
+            "rows": 296927,
+            "stored_rows": 296927,
+            "columns": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "columns_count": 46,
+            "size_bytes": 122079516
+          },
+          "nhtsa": {
+            "table": "raw_nhtsa",
+            "format": "JSON",
+            "rows": 8798,
+            "stored_rows": 1,
+            "columns": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "columns_count": 9,
+            "size_bytes": 1677560
+          },
+          "status": "ok",
+          "seconds": 3.085585
+        },
+        "transform": {
+          "kaggle_raw_rows": 296927,
+          "kaggle_invalid_required": 0,
+          "kaggle_duplicate_ids": 128,
+          "kaggle_kept_rows": 296799,
+          "nhtsa_raw_rows": 8798,
+          "nhtsa_invalid_required": 11,
+          "nhtsa_duplicate_keys": 0,
+          "nhtsa_valid_rows": 8787,
+          "end_time_repaired_rows": 0,
+          "distance_imputed_rows": 0,
+          "temperature_imputed_rows": 6729,
+          "weather_unknown_rows": 6785,
+          "distance_iqr_clipped_rows": 30554,
+          "temperature_iqr_clipped_rows": 1642,
+          "nhtsa_matched_rows": 18059,
+          "distance_iqr": {
+            "q1": 0.0,
+            "median": 0.142,
+            "q3": 0.763,
+            "lower_fence": -1.1445,
+            "upper_fence": 1.9075,
+            "imputed_rows": 0,
+            "clipped_rows": 30554
+          },
+          "temperature_iqr": {
+            "q1": 48.0,
+            "median": 63.0,
+            "q3": 76.0,
+            "lower_fence": 6.0,
+            "upper_fence": 118.0,
+            "imputed_rows": 6729,
+            "clipped_rows": 1642
+          }
+        },
+        "validation": {
+          "uniqueness": {
+            "passed": true,
+            "duplicate_pk_rows": 0
+          },
+          "null_check": {
+            "passed": true,
+            "required_null_rows": 0,
+            "partial_nhtsa_rows": 0,
+            "nhtsa_uncovered_rows": 278740
+          },
+          "range_check": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "datatype_consistency": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "referential_integrity": {
+            "passed": true,
+            "fk_violations": 0,
+            "joined_rows": 296799,
+            "sqlite": "ok"
+          },
+          "distribution": {
+            "passed": true,
+            "severity_counts": {
+              "1": 4123,
+              "2": 259863,
+              "3": 25730,
+              "4": 7083
+            },
+            "states": 49,
+            "months": 39,
+            "nhtsa_covered_rows": 18059
+          },
+          "minimum_size": {
+            "passed": true,
+            "rows": 296799,
+            "columns": 18
+          },
+          "derived_features": {
+            "passed": true,
+            "invalid_rows": 0
+          }
+        },
+        "raw_validation": {
+          "csv_rows_compared": 296927,
+          "csv_columns_compared": 46,
+          "json_byte_exact": true
+        },
+        "seconds": {
+          "extract": 2.485382,
+          "load": 3.085585,
+          "transform": 11.613999,
+          "total": 17.184965
+        },
+        "database_bytes": 188465152,
+        "repetition": 2,
+        "benchmark_order": 1
+      },
+      {
+        "extract": [
+          {
+            "source": "Kaggle US Accidents (CSV)",
+            "status": "ok",
+            "file": "us_accidents_sample.csv",
+            "rows": 296927,
+            "columns": 46,
+            "fields": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "bytes": 122079516,
+            "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493",
+            "seconds": 2.531085
+          },
+          {
+            "source": "NHTSA Crash API (snapshot JSON)",
+            "status": "ok",
+            "file": "nhtsa_api_live.json",
+            "rows": 8798,
+            "columns": 9,
+            "fields": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "bytes": 1677560,
+            "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589",
+            "seconds": 0.038663
+          }
+        ],
+        "load": {
+          "accidents": {
+            "table": "raw_accidents",
+            "format": "CSV",
+            "rows": 296927,
+            "stored_rows": 296927,
+            "columns": [
+              "ID",
+              "Source",
+              "Severity",
+              "Start_Time",
+              "End_Time",
+              "Start_Lat",
+              "Start_Lng",
+              "End_Lat",
+              "End_Lng",
+              "Distance(mi)",
+              "Description",
+              "Street",
+              "City",
+              "County",
+              "State",
+              "Zipcode",
+              "Country",
+              "Timezone",
+              "Airport_Code",
+              "Weather_Timestamp",
+              "Temperature(F)",
+              "Wind_Chill(F)",
+              "Humidity(%)",
+              "Pressure(in)",
+              "Visibility(mi)",
+              "Wind_Direction",
+              "Wind_Speed(mph)",
+              "Precipitation(in)",
+              "Weather_Condition",
+              "Amenity",
+              "Bump",
+              "Crossing",
+              "Give_Way",
+              "Junction",
+              "No_Exit",
+              "Railway",
+              "Roundabout",
+              "Station",
+              "Stop",
+              "Traffic_Calming",
+              "Traffic_Signal",
+              "Turning_Loop",
+              "Sunrise_Sunset",
+              "Civil_Twilight",
+              "Nautical_Twilight",
+              "Astronomical_Twilight"
+            ],
+            "columns_count": 46,
+            "size_bytes": 122079516
+          },
+          "nhtsa": {
+            "table": "raw_nhtsa",
+            "format": "JSON",
+            "rows": 8798,
+            "stored_rows": 1,
+            "columns": [
+              "CountyName",
+              "CrashDate",
+              "Fatals",
+              "Peds",
+              "Persons",
+              "St_Case",
+              "State",
+              "StateName",
+              "TotalVehicles"
+            ],
+            "columns_count": 9,
+            "size_bytes": 1677560
+          },
+          "status": "ok",
+          "seconds": 2.994391
+        },
+        "transform": {
+          "kaggle_raw_rows": 296927,
+          "kaggle_invalid_required": 0,
+          "kaggle_duplicate_ids": 128,
+          "kaggle_kept_rows": 296799,
+          "nhtsa_raw_rows": 8798,
+          "nhtsa_invalid_required": 11,
+          "nhtsa_duplicate_keys": 0,
+          "nhtsa_valid_rows": 8787,
+          "end_time_repaired_rows": 0,
+          "distance_imputed_rows": 0,
+          "temperature_imputed_rows": 6729,
+          "weather_unknown_rows": 6785,
+          "distance_iqr_clipped_rows": 30554,
+          "temperature_iqr_clipped_rows": 1642,
+          "nhtsa_matched_rows": 18059,
+          "distance_iqr": {
+            "q1": 0.0,
+            "median": 0.142,
+            "q3": 0.763,
+            "lower_fence": -1.1445,
+            "upper_fence": 1.9075,
+            "imputed_rows": 0,
+            "clipped_rows": 30554
+          },
+          "temperature_iqr": {
+            "q1": 48.0,
+            "median": 63.0,
+            "q3": 76.0,
+            "lower_fence": 6.0,
+            "upper_fence": 118.0,
+            "imputed_rows": 6729,
+            "clipped_rows": 1642
+          }
+        },
+        "validation": {
+          "uniqueness": {
+            "passed": true,
+            "duplicate_pk_rows": 0
+          },
+          "null_check": {
+            "passed": true,
+            "required_null_rows": 0,
+            "partial_nhtsa_rows": 0,
+            "nhtsa_uncovered_rows": 278740
+          },
+          "range_check": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "datatype_consistency": {
+            "passed": true,
+            "invalid_rows": 0
+          },
+          "referential_integrity": {
+            "passed": true,
+            "fk_violations": 0,
+            "joined_rows": 296799,
+            "sqlite": "ok"
+          },
+          "distribution": {
+            "passed": true,
+            "severity_counts": {
+              "1": 4123,
+              "2": 259863,
+              "3": 25730,
+              "4": 7083
+            },
+            "states": 49,
+            "months": 39,
+            "nhtsa_covered_rows": 18059
+          },
+          "minimum_size": {
+            "passed": true,
+            "rows": 296799,
+            "columns": 18
+          },
+          "derived_features": {
+            "passed": true,
+            "invalid_rows": 0
+          }
+        },
+        "raw_validation": {
+          "csv_rows_compared": 296927,
+          "csv_columns_compared": 46,
+          "json_byte_exact": true
+        },
+        "seconds": {
+          "extract": 2.569836,
+          "load": 2.994391,
+          "transform": 13.404241,
+          "total": 18.968469
+        },
+        "database_bytes": 188465152,
+        "repetition": 3,
+        "benchmark_order": 2
+      }
+    ]
+  },
+  "median_seconds": {
+    "etl": {
+      "extract": 2.519949,
+      "transform": 5.35454,
+      "load": 2.726751,
+      "total": 10.60124
+    },
+    "elt": {
+      "extract": 2.485382,
+      "transform": 11.613999,
+      "load": 2.994391,
+      "total": 17.184965
+    }
+  },
+  "row_by_row": [
+    {
+      "passed": true,
+      "rows_matched": 296799,
+      "dimensions_matched": 3,
+      "numeric_tolerance": 1e-06,
+      "mismatches_by_column": {
+        "accident_id": 0,
+        "date_key": 0,
+        "state_code": 0,
+        "weather_key": 0,
+        "start_time": 0,
+        "end_time": 0,
+        "severity": 0,
+        "distance_mi": 0,
+        "temperature_f": 0,
+        "duration_min": 0,
+        "distance_norm": 0,
+        "temperature_norm": 0,
+        "crash_hour": 0,
+        "is_weekend": 0,
+        "rush_hour": 0,
+        "nhtsa_fatal_cases": 0,
+        "nhtsa_fatalities": 0,
+        "nhtsa_fatalities_per_case": 0
+      },
+      "max_absolute_delta_by_real_column": {
+        "distance_mi": 2.220446049250313e-16,
+        "temperature_f": 0.0,
+        "duration_min": 0.0,
+        "distance_norm": 1.1102230246251565e-16,
+        "temperature_norm": 0.0,
+        "nhtsa_fatalities_per_case": 0.0
+      }
+    },
+    {
+      "passed": true,
+      "rows_matched": 296799,
+      "dimensions_matched": 3,
+      "numeric_tolerance": 1e-06,
+      "mismatches_by_column": {
+        "accident_id": 0,
+        "date_key": 0,
+        "state_code": 0,
+        "weather_key": 0,
+        "start_time": 0,
+        "end_time": 0,
+        "severity": 0,
+        "distance_mi": 0,
+        "temperature_f": 0,
+        "duration_min": 0,
+        "distance_norm": 0,
+        "temperature_norm": 0,
+        "crash_hour": 0,
+        "is_weekend": 0,
+        "rush_hour": 0,
+        "nhtsa_fatal_cases": 0,
+        "nhtsa_fatalities": 0,
+        "nhtsa_fatalities_per_case": 0
+      },
+      "max_absolute_delta_by_real_column": {
+        "distance_mi": 2.220446049250313e-16,
+        "temperature_f": 0.0,
+        "duration_min": 0.0,
+        "distance_norm": 1.1102230246251565e-16,
+        "temperature_norm": 0.0,
+        "nhtsa_fatalities_per_case": 0.0
+      }
+    },
+    {
+      "passed": true,
+      "rows_matched": 296799,
+      "dimensions_matched": 3,
+      "numeric_tolerance": 1e-06,
+      "mismatches_by_column": {
+        "accident_id": 0,
+        "date_key": 0,
+        "state_code": 0,
+        "weather_key": 0,
+        "start_time": 0,
+        "end_time": 0,
+        "severity": 0,
+        "distance_mi": 0,
+        "temperature_f": 0,
+        "duration_min": 0,
+        "distance_norm": 0,
+        "temperature_norm": 0,
+        "crash_hour": 0,
+        "is_weekend": 0,
+        "rush_hour": 0,
+        "nhtsa_fatal_cases": 0,
+        "nhtsa_fatalities": 0,
+        "nhtsa_fatalities_per_case": 0
+      },
+      "max_absolute_delta_by_real_column": {
+        "distance_mi": 2.220446049250313e-16,
+        "temperature_f": 0.0,
+        "duration_min": 0.0,
+        "distance_norm": 1.1102230246251565e-16,
+        "temperature_norm": 0.0,
+        "nhtsa_fatalities_per_case": 0.0
+      }
+    }
+  ]
+}

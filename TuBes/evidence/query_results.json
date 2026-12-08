@@ -1,0 +1,1172 @@
+{
+  "etl": {
+    "01 KPI keseluruhan": [
+      {
+        "accidents": 296799,
+        "severity_4": 7083,
+        "severity_4_pct": 2.39,
+        "avg_duration_min": 636.77,
+        "nhtsa_join_coverage_pct": 6.08
+      }
+    ],
+    "02 Tren tahunan": [
+      {
+        "crash_year": 2020,
+        "accidents": 73649,
+        "severity_4": 2016
+      },
+      {
+        "crash_year": 2021,
+        "accidents": 97720,
+        "severity_4": 1896
+      },
+      {
+        "crash_year": 2022,
+        "accidents": 110076,
+        "severity_4": 2734
+      },
+      {
+        "crash_year": 2023,
+        "accidents": 15354,
+        "severity_4": 437
+      }
+    ],
+    "03 Tren bulanan": [
+      {
+        "crash_month": "2020-01",
+        "accidents": 5743,
+        "severity_4": 146,
+        "avg_duration_min": 83.85
+      },
+      {
+        "crash_month": "2020-02",
+        "accidents": 5361,
+        "severity_4": 120,
+        "avg_duration_min": 390.24
+      },
+      {
+        "crash_month": "2020-03",
+        "accidents": 5377,
+        "severity_4": 212,
+        "avg_duration_min": 72.43
+      },
+      {
+        "crash_month": "2020-04",
+        "accidents": 5510,
+        "severity_4": 272,
+        "avg_duration_min": 157.98
+      },
+      {
+        "crash_month": "2020-05",
+        "accidents": 5484,
+        "severity_4": 246,
+        "avg_duration_min": 814.84
+      },
+      {
+        "crash_month": "2020-06",
+        "accidents": 6278,
+        "severity_4": 288,
+        "avg_duration_min": 122.82
+      },
+      {
+        "crash_month": "2020-07",
+        "accidents": 2220,
+        "severity_4": 24,
+        "avg_duration_min": 72.99
+      },
+      {
+        "crash_month": "2020-08",
+        "accidents": 2330,
+        "severity_4": 36,
+        "avg_duration_min": 75.46
+      },
+      {
+        "crash_month": "2020-09",
+        "accidents": 5331,
+        "severity_4": 132,
+        "avg_duration_min": 980.05
+      },
+      {
+        "crash_month": "2020-10",
+        "accidents": 8161,
+        "severity_4": 188,
+        "avg_duration_min": 1415.08
+      },
+      {
+        "crash_month": "2020-11",
+        "accidents": 10754,
+        "severity_4": 173,
+        "avg_duration_min": 1032.03
+      },
+      {
+        "crash_month": "2020-12",
+        "accidents": 11100,
+        "severity_4": 179,
+        "avg_duration_min": 687.94
+      },
+      {
+        "crash_month": "2021-01",
+        "accidents": 9477,
+        "severity_4": 184,
+        "avg_duration_min": 1130.21
+      },
+      {
+        "crash_month": "2021-02",
+        "accidents": 9749,
+        "severity_4": 156,
+        "avg_duration_min": 1281.2
+      },
+      {
+        "crash_month": "2021-03",
+        "accidents": 5786,
+        "severity_4": 119,
+        "avg_duration_min": 1157.33
+      },
+      {
+        "crash_month": "2021-04",
+        "accidents": 5697,
+        "severity_4": 132,
+        "avg_duration_min": 1080.29
+      },
+      {
+        "crash_month": "2021-05",
+        "accidents": 6300,
+        "severity_4": 119,
+        "avg_duration_min": 1592.3
+      },
+      {
+        "crash_month": "2021-06",
+        "accidents": 8296,
+        "severity_4": 159,
+        "avg_duration_min": 1166.56
+      },
+      {
+        "crash_month": "2021-07",
+        "accidents": 7135,
+        "severity_4": 132,
+        "avg_duration_min": 1251.6
+      },
+      {
+        "crash_month": "2021-08",
+        "accidents": 7684,
+        "severity_4": 145,
+        "avg_duration_min": 464.13
+      },
+      {
+        "crash_month": "2021-09",
+        "accidents": 8197,
+        "severity_4": 147,
+        "avg_duration_min": 1208.6
+      },
+      {
+        "crash_month": "2021-10",
+        "accidents": 8290,
+        "severity_4": 185,
+        "avg_duration_min": 1132.3
+      },
+      {
+        "crash_month": "2021-11",
+        "accidents": 10010,
+        "severity_4": 209,
+        "avg_duration_min": 1070.69
+      },
+      {
+        "crash_month": "2021-12",
+        "accidents": 11099,
+        "severity_4": 209,
+        "avg_duration_min": 1034.5
+      },
+      {
+        "crash_month": "2022-01",
+        "accidents": 8573,
+        "severity_4": 191,
+        "avg_duration_min": 644.46
+      },
+      {
+        "crash_month": "2022-02",
+        "accidents": 10292,
+        "severity_4": 207,
+        "avg_duration_min": 742.62
+      },
+      {
+        "crash_month": "2022-03",
+        "accidents": 8718,
+        "severity_4": 183,
+        "avg_duration_min": 874.49
+      },
+      {
+        "crash_month": "2022-04",
+        "accidents": 12263,
+        "severity_4": 229,
+        "avg_duration_min": 136.86
+      },
+      {
+        "crash_month": "2022-05",
+        "accidents": 9884,
+        "severity_4": 200,
+        "avg_duration_min": 157.88
+      },
+      {
+        "crash_month": "2022-06",
+        "accidents": 8006,
+        "severity_4": 224,
+        "avg_duration_min": 164.7
+      },
+      {
+        "crash_month": "2022-07",
+        "accidents": 8701,
+        "severity_4": 272,
+        "avg_duration_min": 116.8
+      },
+      {
+        "crash_month": "2022-08",
+        "accidents": 9627,
+        "severity_4": 287,
+        "avg_duration_min": 129.89
+      },
+      {
+        "crash_month": "2022-09",
+        "accidents": 8728,
+        "severity_4": 249,
+        "avg_duration_min": 133.67
+      },
+      {
+        "crash_month": "2022-10",
+        "accidents": 5393,
+        "severity_4": 148,
+        "avg_duration_min": 132.75
+      },
+      {
+        "crash_month": "2022-11",
+        "accidents": 8087,
+        "severity_4": 204,
+        "avg_duration_min": 141.02
+      },
+      {
+        "crash_month": "2022-12",
+        "accidents": 11804,
+        "severity_4": 340,
+        "avg_duration_min": 138.45
+      },
+      {
+        "crash_month": "2023-01",
+        "accidents": 9969,
+        "severity_4": 263,
+        "avg_duration_min": 125.51
+      },
+      {
+        "crash_month": "2023-02",
+        "accidents": 3521,
+        "severity_4": 119,
+        "avg_duration_min": 155.63
+      },
+      {
+        "crash_month": "2023-03",
+        "accidents": 1864,
+        "severity_4": 55,
+        "avg_duration_min": 134.05
+      }
+    ],
+    "04 Distribusi severity": [
+      {
+        "severity": 1,
+        "accidents": 4123,
+        "pct": 1.39
+      },
+      {
+        "severity": 2,
+        "accidents": 259863,
+        "pct": 87.56
+      },
+      {
+        "severity": 3,
+        "accidents": 25730,
+        "pct": 8.67
+      },
+      {
+        "severity": 4,
+        "accidents": 7083,
+        "pct": 2.39
+      }
+    ],
+    "05 Perbandingan 10 state dengan volume tertinggi": [
+      {
+        "state_code": "CA",
+        "state_name": "California",
+        "accidents": 67270,
+        "severity_4": 444
+      },
+      {
+        "state_code": "FL",
+        "state_name": "Florida",
+        "accidents": 41085,
+        "severity_4": 310
+      },
+      {
+        "state_code": "TX",
+        "state_name": "Texas",
+        "accidents": 17862,
+        "severity_4": 237
+      },
+      {
+        "state_code": "SC",
+        "state_name": "South Carolina",
+        "accidents": 14701,
+        "severity_4": 134
+      },
+      {
+        "state_code": "VA",
+        "state_name": "Virginia",
+        "accidents": 14044,
+        "severity_4": 879
+      },
+      {
+        "state_code": "NY",
+        "state_name": "New York",
+        "accidents": 13193,
+        "severity_4": 338
+      },
+      {
+        "state_code": "PA",
+        "state_name": "Pennsylvania",
+        "accidents": 13001,
+        "severity_4": 730
+      },
+      {
+        "state_code": "NC",
+        "state_name": "North Carolina",
+        "accidents": 11963,
+        "severity_4": 517
+      },
+      {
+        "state_code": "MN",
+        "state_name": "Minnesota",
+        "accidents": 7987,
+        "severity_4": 29
+      },
+      {
+        "state_code": "TN",
+        "state_name": "Tennessee",
+        "accidents": 6880,
+        "severity_4": 140
+      }
+    ],
+    "06 Cuaca dan durasi": [
+      {
+        "weather_group": "Clear",
+        "accidents": 141027,
+        "avg_duration_min": 613.0,
+        "severity_4_pct": 2.29
+      },
+      {
+        "weather_group": "Cloudy",
+        "accidents": 109114,
+        "avg_duration_min": 693.77,
+        "severity_4_pct": 2.35
+      },
+      {
+        "weather_group": "Rain",
+        "accidents": 21942,
+        "avg_duration_min": 700.88,
+        "severity_4_pct": 2.42
+      },
+      {
+        "weather_group": "Fog",
+        "accidents": 8481,
+        "avg_duration_min": 617.25,
+        "severity_4_pct": 2.38
+      },
+      {
+        "weather_group": "Snow",
+        "accidents": 7643,
+        "avg_duration_min": 151.63,
+        "severity_4_pct": 3.02
+      },
+      {
+        "weather_group": "Unknown",
+        "accidents": 6785,
+        "avg_duration_min": 483.35,
+        "severity_4_pct": 4.08
+      },
+      {
+        "weather_group": "Other",
+        "accidents": 1807,
+        "avg_duration_min": 990.73,
+        "severity_4_pct": 2.16
+      }
+    ],
+    "07 Jam kejadian dan jam sibuk": [
+      {
+        "crash_hour": 0,
+        "accidents": 5646,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 1,
+        "accidents": 4886,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 2,
+        "accidents": 4667,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 3,
+        "accidents": 4065,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 4,
+        "accidents": 6628,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 5,
+        "accidents": 9002,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 6,
+        "accidents": 14784,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 7,
+        "accidents": 19825,
+        "rush_hour_accidents": 18186
+      },
+      {
+        "crash_hour": 8,
+        "accidents": 18220,
+        "rush_hour_accidents": 16442
+      },
+      {
+        "crash_hour": 9,
+        "accidents": 11440,
+        "rush_hour_accidents": 9354
+      },
+      {
+        "crash_hour": 10,
+        "accidents": 11469,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 11,
+        "accidents": 12316,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 12,
+        "accidents": 13629,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 13,
+        "accidents": 15742,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 14,
+        "accidents": 18775,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 15,
+        "accidents": 21595,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 16,
+        "accidents": 23211,
+        "rush_hour_accidents": 19874
+      },
+      {
+        "crash_hour": 17,
+        "accidents": 22075,
+        "rush_hour_accidents": 18942
+      },
+      {
+        "crash_hour": 18,
+        "accidents": 16643,
+        "rush_hour_accidents": 13622
+      },
+      {
+        "crash_hour": 19,
+        "accidents": 11188,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 20,
+        "accidents": 8911,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 21,
+        "accidents": 8404,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 22,
+        "accidents": 7403,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 23,
+        "accidents": 6275,
+        "rush_hour_accidents": 0
+      }
+    ],
+    "08 Konteks fatal NHTSA per state-year": [
+      {
+        "state_code": "AL",
+        "crash_year": 2020,
+        "nhtsa_fatal_cases": 852,
+        "nhtsa_fatalities": 934,
+        "nhtsa_fatalities_per_case": 1.0962,
+        "sampled_kaggle_accidents": 1277
+      },
+      {
+        "state_code": "AL",
+        "crash_year": 2021,
+        "nhtsa_fatal_cases": 879,
+        "nhtsa_fatalities": 975,
+        "nhtsa_fatalities_per_case": 1.1092,
+        "sampled_kaggle_accidents": 1448
+      },
+      {
+        "state_code": "AL",
+        "crash_year": 2022,
+        "nhtsa_fatal_cases": 910,
+        "nhtsa_fatalities": 984,
+        "nhtsa_fatalities_per_case": 1.0813,
+        "sampled_kaggle_accidents": 1229
+      },
+      {
+        "state_code": "AL",
+        "crash_year": 2023,
+        "nhtsa_fatal_cases": 891,
+        "nhtsa_fatalities": 972,
+        "nhtsa_fatalities_per_case": 1.0909,
+        "sampled_kaggle_accidents": 61
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2020,
+        "nhtsa_fatal_cases": 793,
+        "nhtsa_fatalities": 846,
+        "nhtsa_fatalities_per_case": 1.0668,
+        "sampled_kaggle_accidents": 2789
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2021,
+        "nhtsa_fatal_cases": 906,
+        "nhtsa_fatalities": 973,
+        "nhtsa_fatalities_per_case": 1.074,
+        "sampled_kaggle_accidents": 4336
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2022,
+        "nhtsa_fatal_cases": 942,
+        "nhtsa_fatalities": 1004,
+        "nhtsa_fatalities_per_case": 1.0658,
+        "sampled_kaggle_accidents": 6185
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2023,
+        "nhtsa_fatal_cases": 855,
+        "nhtsa_fatalities": 913,
+        "nhtsa_fatalities_per_case": 1.0678,
+        "sampled_kaggle_accidents": 734
+      }
+    ]
+  },
+  "elt": {
+    "01 KPI keseluruhan": [
+      {
+        "accidents": 296799,
+        "severity_4": 7083,
+        "severity_4_pct": 2.39,
+        "avg_duration_min": 636.77,
+        "nhtsa_join_coverage_pct": 6.08
+      }
+    ],
+    "02 Tren tahunan": [
+      {
+        "crash_year": 2020,
+        "accidents": 73649,
+        "severity_4": 2016
+      },
+      {
+        "crash_year": 2021,
+        "accidents": 97720,
+        "severity_4": 1896
+      },
+      {
+        "crash_year": 2022,
+        "accidents": 110076,
+        "severity_4": 2734
+      },
+      {
+        "crash_year": 2023,
+        "accidents": 15354,
+        "severity_4": 437
+      }
+    ],
+    "03 Tren bulanan": [
+      {
+        "crash_month": "2020-01",
+        "accidents": 5743,
+        "severity_4": 146,
+        "avg_duration_min": 83.85
+      },
+      {
+        "crash_month": "2020-02",
+        "accidents": 5361,
+        "severity_4": 120,
+        "avg_duration_min": 390.24
+      },
+      {
+        "crash_month": "2020-03",
+        "accidents": 5377,
+        "severity_4": 212,
+        "avg_duration_min": 72.43
+      },
+      {
+        "crash_month": "2020-04",
+        "accidents": 5510,
+        "severity_4": 272,
+        "avg_duration_min": 157.98
+      },
+      {
+        "crash_month": "2020-05",
+        "accidents": 5484,
+        "severity_4": 246,
+        "avg_duration_min": 814.84
+      },
+      {
+        "crash_month": "2020-06",
+        "accidents": 6278,
+        "severity_4": 288,
+        "avg_duration_min": 122.82
+      },
+      {
+        "crash_month": "2020-07",
+        "accidents": 2220,
+        "severity_4": 24,
+        "avg_duration_min": 72.99
+      },
+      {
+        "crash_month": "2020-08",
+        "accidents": 2330,
+        "severity_4": 36,
+        "avg_duration_min": 75.46
+      },
+      {
+        "crash_month": "2020-09",
+        "accidents": 5331,
+        "severity_4": 132,
+        "avg_duration_min": 980.05
+      },
+      {
+        "crash_month": "2020-10",
+        "accidents": 8161,
+        "severity_4": 188,
+        "avg_duration_min": 1415.08
+      },
+      {
+        "crash_month": "2020-11",
+        "accidents": 10754,
+        "severity_4": 173,
+        "avg_duration_min": 1032.03
+      },
+      {
+        "crash_month": "2020-12",
+        "accidents": 11100,
+        "severity_4": 179,
+        "avg_duration_min": 687.94
+      },
+      {
+        "crash_month": "2021-01",
+        "accidents": 9477,
+        "severity_4": 184,
+        "avg_duration_min": 1130.21
+      },
+      {
+        "crash_month": "2021-02",
+        "accidents": 9749,
+        "severity_4": 156,
+        "avg_duration_min": 1281.2
+      },
+      {
+        "crash_month": "2021-03",
+        "accidents": 5786,
+        "severity_4": 119,
+        "avg_duration_min": 1157.33
+      },
+      {
+        "crash_month": "2021-04",
+        "accidents": 5697,
+        "severity_4": 132,
+        "avg_duration_min": 1080.29
+      },
+      {
+        "crash_month": "2021-05",
+        "accidents": 6300,
+        "severity_4": 119,
+        "avg_duration_min": 1592.3
+      },
+      {
+        "crash_month": "2021-06",
+        "accidents": 8296,
+        "severity_4": 159,
+        "avg_duration_min": 1166.56
+      },
+      {
+        "crash_month": "2021-07",
+        "accidents": 7135,
+        "severity_4": 132,
+        "avg_duration_min": 1251.6
+      },
+      {
+        "crash_month": "2021-08",
+        "accidents": 7684,
+        "severity_4": 145,
+        "avg_duration_min": 464.13
+      },
+      {
+        "crash_month": "2021-09",
+        "accidents": 8197,
+        "severity_4": 147,
+        "avg_duration_min": 1208.6
+      },
+      {
+        "crash_month": "2021-10",
+        "accidents": 8290,
+        "severity_4": 185,
+        "avg_duration_min": 1132.3
+      },
+      {
+        "crash_month": "2021-11",
+        "accidents": 10010,
+        "severity_4": 209,
+        "avg_duration_min": 1070.69
+      },
+      {
+        "crash_month": "2021-12",
+        "accidents": 11099,
+        "severity_4": 209,
+        "avg_duration_min": 1034.5
+      },
+      {
+        "crash_month": "2022-01",
+        "accidents": 8573,
+        "severity_4": 191,
+        "avg_duration_min": 644.46
+      },
+      {
+        "crash_month": "2022-02",
+        "accidents": 10292,
+        "severity_4": 207,
+        "avg_duration_min": 742.62
+      },
+      {
+        "crash_month": "2022-03",
+        "accidents": 8718,
+        "severity_4": 183,
+        "avg_duration_min": 874.49
+      },
+      {
+        "crash_month": "2022-04",
+        "accidents": 12263,
+        "severity_4": 229,
+        "avg_duration_min": 136.86
+      },
+      {
+        "crash_month": "2022-05",
+        "accidents": 9884,
+        "severity_4": 200,
+        "avg_duration_min": 157.88
+      },
+      {
+        "crash_month": "2022-06",
+        "accidents": 8006,
+        "severity_4": 224,
+        "avg_duration_min": 164.7
+      },
+      {
+        "crash_month": "2022-07",
+        "accidents": 8701,
+        "severity_4": 272,
+        "avg_duration_min": 116.8
+      },
+      {
+        "crash_month": "2022-08",
+        "accidents": 9627,
+        "severity_4": 287,
+        "avg_duration_min": 129.89
+      },
+      {
+        "crash_month": "2022-09",
+        "accidents": 8728,
+        "severity_4": 249,
+        "avg_duration_min": 133.67
+      },
+      {
+        "crash_month": "2022-10",
+        "accidents": 5393,
+        "severity_4": 148,
+        "avg_duration_min": 132.75
+      },
+      {
+        "crash_month": "2022-11",
+        "accidents": 8087,
+        "severity_4": 204,
+        "avg_duration_min": 141.02
+      },
+      {
+        "crash_month": "2022-12",
+        "accidents": 11804,
+        "severity_4": 340,
+        "avg_duration_min": 138.45
+      },
+      {
+        "crash_month": "2023-01",
+        "accidents": 9969,
+        "severity_4": 263,
+        "avg_duration_min": 125.51
+      },
+      {
+        "crash_month": "2023-02",
+        "accidents": 3521,
+        "severity_4": 119,
+        "avg_duration_min": 155.63
+      },
+      {
+        "crash_month": "2023-03",
+        "accidents": 1864,
+        "severity_4": 55,
+        "avg_duration_min": 134.05
+      }
+    ],
+    "04 Distribusi severity": [
+      {
+        "severity": 1,
+        "accidents": 4123,
+        "pct": 1.39
+      },
+      {
+        "severity": 2,
+        "accidents": 259863,
+        "pct": 87.56
+      },
+      {
+        "severity": 3,
+        "accidents": 25730,
+        "pct": 8.67
+      },
+      {
+        "severity": 4,
+        "accidents": 7083,
+        "pct": 2.39
+      }
+    ],
+    "05 Perbandingan 10 state dengan volume tertinggi": [
+      {
+        "state_code": "CA",
+        "state_name": "California",
+        "accidents": 67270,
+        "severity_4": 444
+      },
+      {
+        "state_code": "FL",
+        "state_name": "Florida",
+        "accidents": 41085,
+        "severity_4": 310
+      },
+      {
+        "state_code": "TX",
+        "state_name": "Texas",
+        "accidents": 17862,
+        "severity_4": 237
+      },
+      {
+        "state_code": "SC",
+        "state_name": "South Carolina",
+        "accidents": 14701,
+        "severity_4": 134
+      },
+      {
+        "state_code": "VA",
+        "state_name": "Virginia",
+        "accidents": 14044,
+        "severity_4": 879
+      },
+      {
+        "state_code": "NY",
+        "state_name": "New York",
+        "accidents": 13193,
+        "severity_4": 338
+      },
+      {
+        "state_code": "PA",
+        "state_name": "Pennsylvania",
+        "accidents": 13001,
+        "severity_4": 730
+      },
+      {
+        "state_code": "NC",
+        "state_name": "North Carolina",
+        "accidents": 11963,
+        "severity_4": 517
+      },
+      {
+        "state_code": "MN",
+        "state_name": "Minnesota",
+        "accidents": 7987,
+        "severity_4": 29
+      },
+      {
+        "state_code": "TN",
+        "state_name": "Tennessee",
+        "accidents": 6880,
+        "severity_4": 140
+      }
+    ],
+    "06 Cuaca dan durasi": [
+      {
+        "weather_group": "Clear",
+        "accidents": 141027,
+        "avg_duration_min": 613.0,
+        "severity_4_pct": 2.29
+      },
+      {
+        "weather_group": "Cloudy",
+        "accidents": 109114,
+        "avg_duration_min": 693.77,
+        "severity_4_pct": 2.35
+      },
+      {
+        "weather_group": "Rain",
+        "accidents": 21942,
+        "avg_duration_min": 700.88,
+        "severity_4_pct": 2.42
+      },
+      {
+        "weather_group": "Fog",
+        "accidents": 8481,
+        "avg_duration_min": 617.25,
+        "severity_4_pct": 2.38
+      },
+      {
+        "weather_group": "Snow",
+        "accidents": 7643,
+        "avg_duration_min": 151.63,
+        "severity_4_pct": 3.02
+      },
+      {
+        "weather_group": "Unknown",
+        "accidents": 6785,
+        "avg_duration_min": 483.35,
+        "severity_4_pct": 4.08
+      },
+      {
+        "weather_group": "Other",
+        "accidents": 1807,
+        "avg_duration_min": 990.73,
+        "severity_4_pct": 2.16
+      }
+    ],
+    "07 Jam kejadian dan jam sibuk": [
+      {
+        "crash_hour": 0,
+        "accidents": 5646,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 1,
+        "accidents": 4886,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 2,
+        "accidents": 4667,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 3,
+        "accidents": 4065,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 4,
+        "accidents": 6628,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 5,
+        "accidents": 9002,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 6,
+        "accidents": 14784,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 7,
+        "accidents": 19825,
+        "rush_hour_accidents": 18186
+      },
+      {
+        "crash_hour": 8,
+        "accidents": 18220,
+        "rush_hour_accidents": 16442
+      },
+      {
+        "crash_hour": 9,
+        "accidents": 11440,
+        "rush_hour_accidents": 9354
+      },
+      {
+        "crash_hour": 10,
+        "accidents": 11469,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 11,
+        "accidents": 12316,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 12,
+        "accidents": 13629,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 13,
+        "accidents": 15742,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 14,
+        "accidents": 18775,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 15,
+        "accidents": 21595,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 16,
+        "accidents": 23211,
+        "rush_hour_accidents": 19874
+      },
+      {
+        "crash_hour": 17,
+        "accidents": 22075,
+        "rush_hour_accidents": 18942
+      },
+      {
+        "crash_hour": 18,
+        "accidents": 16643,
+        "rush_hour_accidents": 13622
+      },
+      {
+        "crash_hour": 19,
+        "accidents": 11188,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 20,
+        "accidents": 8911,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 21,
+        "accidents": 8404,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 22,
+        "accidents": 7403,
+        "rush_hour_accidents": 0
+      },
+      {
+        "crash_hour": 23,
+        "accidents": 6275,
+        "rush_hour_accidents": 0
+      }
+    ],
+    "08 Konteks fatal NHTSA per state-year": [
+      {
+        "state_code": "AL",
+        "crash_year": 2020,
+        "nhtsa_fatal_cases": 852,
+        "nhtsa_fatalities": 934,
+        "nhtsa_fatalities_per_case": 1.0962,
+        "sampled_kaggle_accidents": 1277
+      },
+      {
+        "state_code": "AL",
+        "crash_year": 2021,
+        "nhtsa_fatal_cases": 879,
+        "nhtsa_fatalities": 975,
+        "nhtsa_fatalities_per_case": 1.1092,
+        "sampled_kaggle_accidents": 1448
+      },
+      {
+        "state_code": "AL",
+        "crash_year": 2022,
+        "nhtsa_fatal_cases": 910,
+        "nhtsa_fatalities": 984,
+        "nhtsa_fatalities_per_case": 1.0813,
+        "sampled_kaggle_accidents": 1229
+      },
+      {
+        "state_code": "AL",
+        "crash_year": 2023,
+        "nhtsa_fatal_cases": 891,
+        "nhtsa_fatalities": 972,
+        "nhtsa_fatalities_per_case": 1.0909,
+        "sampled_kaggle_accidents": 61
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2020,
+        "nhtsa_fatal_cases": 793,
+        "nhtsa_fatalities": 846,
+        "nhtsa_fatalities_per_case": 1.0668,
+        "sampled_kaggle_accidents": 2789
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2021,
+        "nhtsa_fatal_cases": 906,
+        "nhtsa_fatalities": 973,
+        "nhtsa_fatalities_per_case": 1.074,
+        "sampled_kaggle_accidents": 4336
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2022,
+        "nhtsa_fatal_cases": 942,
+        "nhtsa_fatalities": 1004,
+        "nhtsa_fatalities_per_case": 1.0658,
+        "sampled_kaggle_accidents": 6185
+      },
+      {
+        "state_code": "VA",
+        "crash_year": 2023,
+        "nhtsa_fatal_cases": 855,
+        "nhtsa_fatalities": 913,
+        "nhtsa_fatalities_per_case": 1.0678,
+        "sampled_kaggle_accidents": 734
+      }
+    ]
+  }
+}
