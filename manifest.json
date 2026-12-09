@@ -1,0 +1,102 @@
+{
+  "archive": {
+    "file": "us-accidents.zip",
+    "csv_member": "US_Accidents_March23.csv",
+    "member_crc32": "cd0649e0",
+    "rows_by_year": {
+      "2016": 410821,
+      "2017": 718093,
+      "2022": 1762452,
+      "2021": 1563753,
+      "2020": 1178913,
+      "2019": 954303,
+      "2018": 893426,
+      "2023": 246633
+    }
+  },
+  "sample": {
+    "method": "Start_Time year 2020\u20132023; crc32(ID) % 16 == 0",
+    "rows_by_year_before_replay": {
+      "2022": 110076,
+      "2021": 97720,
+      "2020": 73649,
+      "2023": 15354
+    },
+    "replayed_original_rows": 128,
+    "sources": [
+      {
+        "file": "us_accidents_sample.csv",
+        "rows": 296927,
+        "columns": 46,
+        "fields": [
+          "ID",
+          "Source",
+          "Severity",
+          "Start_Time",
+          "End_Time",
+          "Start_Lat",
+          "Start_Lng",
+          "End_Lat",
+          "End_Lng",
+          "Distance(mi)",
+          "Description",
+          "Street",
+          "City",
+          "County",
+          "State",
+          "Zipcode",
+          "Country",
+          "Timezone",
+          "Airport_Code",
+          "Weather_Timestamp",
+          "Temperature(F)",
+          "Wind_Chill(F)",
+          "Humidity(%)",
+          "Pressure(in)",
+          "Visibility(mi)",
+          "Wind_Direction",
+          "Wind_Speed(mph)",
+          "Precipitation(in)",
+          "Weather_Condition",
+          "Amenity",
+          "Bump",
+          "Crossing",
+          "Give_Way",
+          "Junction",
+          "No_Exit",
+          "Railway",
+          "Roundabout",
+          "Station",
+          "Stop",
+          "Traffic_Calming",
+          "Traffic_Signal",
+          "Turning_Loop",
+          "Sunrise_Sunset",
+          "Civil_Twilight",
+          "Nautical_Twilight",
+          "Astronomical_Twilight"
+        ],
+        "bytes": 122079516,
+        "sha256": "1e006e0f3be1a62b3e3fa0ef0a7f79b71a6873280c5a06b7cf0f64d6a6673493"
+      },
+      {
+        "file": "nhtsa_api_live.json",
+        "rows": 8798,
+        "columns": 9,
+        "fields": [
+          "CountyName",
+          "CrashDate",
+          "Fatals",
+          "Peds",
+          "Persons",
+          "St_Case",
+          "State",
+          "StateName",
+          "TotalVehicles"
+        ],
+        "bytes": 1677560,
+        "sha256": "38fe4e531d95032731ade3f0cf3b176c62b0b290d167c867667ddcf54ad57589"
+      }
+    ]
+  }
+}
