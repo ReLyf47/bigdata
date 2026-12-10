@@ -34,3 +34,15 @@ Pengujian sebelumnya pada proyek lama `oijoxqstduwxbjlwcjqt` mengalami kegagalan
 - Server `/home/user/etl-nhtsa` memasang folder `TuBes` di `/opt/airflow/scripts/TuBes`, DAG di `/opt/airflow/dags/tubes_dag.py`, serta variabel environment `SUPABASE_DB_URI`, `AIRBYTE_CLIENT_ID`, dan `AIRBYTE_CLIENT_SECRET` di `.env` (jangan pernah mencetak atau melakukan commit rahasia).
 - `python -m production.dashboard_role` membuat role PostgreSQL `tubes_dashboard` dengan `default_transaction_read_only = on` serta hak `USAGE` dan `SELECT` terbatas pada `tubes_etl.dashboard_accidents` dan `tubes_elt.dashboard_accidents` (menolak `tubes_raw`, `tubes_staging`, dan operasi tulis/DDL), lalu menyimpan DSN terisolasi ke `runtime/dashboard_connection.json` (mode `0600`, diabaikan Git).
 - Untuk menjalankan kedua dashboard Superset (`tubes-mobilitas-etl` dan `tubes-mobilitas-elt`) ke Supabase PostgreSQL, baca DSN dari `runtime/dashboard_connection.json` ke `TUBES_DASHBOARD_PG_DSN` lalu jalankan `bash dashboard/superset.sh provision` dan `serve`. Untuk menjalankan ulang demo lokal SQLite yang tetap dipertahankan, tetapkan `TUBES_DASHBOARD_BACKEND=sqlite`.
+
+## Screenshot Verifikasi Airflow (`../evidence/production/screenshots/`)
+
+| Berkas | Cakupan Verifikasi |
+|---|---|
+| [01_airflow_dags_list.png](../evidence/production/screenshots/01_airflow_dags_list.png) | Daftar DAG Airflow (`tubes_etl_elt_production` aktif hijau `success`; 3 DAG Minggu 10/11 berstatus paused). |
+| [02_airflow_dag_grid.png](../evidence/production/screenshots/02_airflow_dag_grid.png) | Tampilan Grid DAG untuk run `tubes_verified_20261210` dengan keempat task hijau `success`. |
+| [03_airflow_dag_graph.png](../evidence/production/screenshots/03_airflow_dag_graph.png) | Tampilan Graph DAG menunjukkan dependensi 4 task produksi seluruhnya hijau `success`. |
+| [04_airflow_log_beam_etl.png](../evidence/production/screenshots/04_airflow_log_beam_etl.png) | Log task `etl_beam_to_supabase`: extract CSV (`296.927`) + JSON (`8.798`), transform (`296.799 × 18`), COPY ke `tubes_etl`, exit code `0`. |
+| [05_airflow_log_airbyte.png](../evidence/production/screenshots/05_airflow_log_airbyte.png) | Log task `elt_airbyte_to_supabase_raw`: job Airbyte Cloud `119061119` & `119061467` berstatus `succeeded`, exit code `0`. |
+| [06_airflow_log_dbt_elt.png](../evidence/production/screenshots/06_airflow_log_dbt_elt.png) | Log task `elt_dbt_transform_and_test`: `dbt run` (`PASS=3`), `publish_elt`, dan `dbt test` (`warehouse_integrity` `PASS=1`), exit code `0`. |
+| [07_airflow_log_compare_audit.png](../evidence/production/screenshots/07_airflow_log_compare_audit.png) | Log task `compare_every_row_and_analytics`: `rows_matched: 296799`, `different_rows: 0`, seluruh `8` pemeriksaan kualitas `true`, exit code `0`. |

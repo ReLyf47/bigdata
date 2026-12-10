@@ -4,12 +4,14 @@ Pipeline ETL dan ELT untuk analitik laporan kecelakaan lalu lintas Amerika Serik
 
 - **Laporan akhir** — [Laporan Tugas Besar](output/pdf/Laporan_Tugas_Besar_Kelompok_8.pdf)
 - **Pemeriksaan instruksi** — [Checklist sesuai nomor baris soal 1–134](CHECKLIST.md)
-- **Bukti server produksi** — [Ringkasan status](evidence/production/status.json), [task Airflow](evidence/production/airflow_tasks.json), [ETL Beam](evidence/production/beam_etl.json), [job Airbyte](evidence/production/airbyte_jobs_observed.json), [verifikasi raw](evidence/production/raw_verification.json), [eksekusi dbt](evidence/production/dbt_elt.json), [audit kesamaan PostgreSQL](evidence/production/postgres_verification.json), dan [verifikasi dashboard](evidence/production/dashboard_verification.json)
+- **Bukti server produksi** — [Ringkasan status](evidence/production/status.json), [task Airflow](evidence/production/airflow_tasks.json), [ETL Beam](evidence/production/beam_etl.json), [job Airbyte](evidence/production/airbyte_jobs_observed.json), [verifikasi raw](evidence/production/raw_verification.json), [eksekusi dbt](evidence/production/dbt_elt.json), [audit kesamaan PostgreSQL](evidence/production/postgres_verification.json), [verifikasi dashboard](evidence/production/dashboard_verification.json), dan [screenshot verifikasi Airflow](evidence/production/screenshots/)
 - **Panduan integrasi server** — [production/README.md](production/README.md)
 - **Dashboard** — [Panduan dua dashboard Apache Superset (ETL & ELT)](dashboard/README.md) dan [hasil uji 6 visual & 3 filter pada Supabase](dashboard/verification.json)
 - **Baseline lokal SQLite (tambahan)** — [Benchmark 3 putaran SQLite](evidence/benchmark.json) serta [hasil delapan query](evidence/query_results.json)
 
 ## Arsitektur Pipeline Produksi
+
+![Arsitektur Pipeline Produksi](output/pdf/architecture.png)
 
 1. **Sumber & Snapshot Bersama (`TuBes/runtime/source/`)**:
    - `us_accidents_sample.csv` (`296.927` baris × `46` kolom, `122.079.516` byte) dari arsip `us-accidents.zip` (`7.728.394` rekaman) dengan filter deterministik tahun 2020–2023 dan `crc32(ID) % 16 == 0`, ditambah `128` baris asli yang diputar ulang utuh untuk menguji deduplikasi. Dipublikasikan melalui Git HTTPS (`codex/tubes-sources` pada `ReLyf47/bigdata`) untuk Airbyte File source.
@@ -22,6 +24,15 @@ Pipeline ETL dan ELT untuk analitik laporan kecelakaan lalu lintas Amerika Serik
 4. **Verifikasi & Dashboard**:
    - `compare_every_row_and_analytics` (`38,257 s`) memverifikasi 8 aturan kualitas, PK/FK star schema, `0` selisih pada `296.799` baris fakta × `18` kolom (delta maksimum `2,22e-16`), `0` selisih pada `dim_date` (`1.129`), `dim_state` (`53`), dan `dim_weather` (`7`), serta hasil identik di seluruh `8` query `analysis.sql`.
    - Apache Superset menyediakan dua dashboard terpisah (`tubes-mobilitas-etl` dan `tubes-mobilitas-elt`) yang membaca langsung `tubes_etl.dashboard_accidents` dan `tubes_elt.dashboard_accidents` memakai role read-only `tubes_dashboard`.
+
+## Bukti Visual Verifikasi
+
+- **Airflow UI ([evidence/production/screenshots/](evidence/production/screenshots/))**:
+  - [Daftar DAG (`01_airflow_dags_list.png`)](evidence/production/screenshots/01_airflow_dags_list.png) · [Grid DAG (`02_airflow_dag_grid.png`)](evidence/production/screenshots/02_airflow_dag_grid.png) · [Graph DAG (`03_airflow_dag_graph.png`)](evidence/production/screenshots/03_airflow_dag_graph.png)
+  - [Log Beam ETL (`04_airflow_log_beam_etl.png`)](evidence/production/screenshots/04_airflow_log_beam_etl.png) · [Log Airbyte Cloud (`05_airflow_log_airbyte.png`)](evidence/production/screenshots/05_airflow_log_airbyte.png) · [Log dbt ELT (`06_airflow_log_dbt_elt.png`)](evidence/production/screenshots/06_airflow_log_dbt_elt.png) · [Log Audit Per Baris (`07_airflow_log_compare_audit.png`)](evidence/production/screenshots/07_airflow_log_compare_audit.png)
+- **Apache Superset Dual Dashboard**:
+  - **ETL**: [Baseline ETL](dashboard/dashboard_etl.png) · [Filtered ETL](dashboard/dashboard_etl_filtered.png)
+  - **ELT**: [Baseline ELT](dashboard/dashboard_elt.png) · [Filtered ELT](dashboard/dashboard_elt_filtered.png)
 
 ## Uji Unit, Diagram, dan Pembuatan PDF
 
