@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "completed_at": "2026-12-10T08:50:35+00:00",
+  "run_id": "tubes_verified_20261210",
+  "airflow_dag": "tubes_etl_elt_production",
+  "supabase_project_ref": "rzixiqphbzelsomjtwld",
+  "supabase_region": "ap-southeast-2",
+  "airflow_tasks": {
+    "etl_beam_to_supabase": "success",
+    "elt_airbyte_to_supabase_raw": "success",
+    "elt_dbt_transform_and_test": "success",
+    "compare_every_row_and_analytics": "success"
+  },
+  "airbyte_jobs": {
+    "csv": {
+      "job_id": 119061119,
+      "status": "succeeded",
+      "duration": "PT4M5S",
+      "rows_synced": 296927
+    },
+    "json": {
+      "job_id": 119061467,
+      "status": "succeeded",
+      "duration": "PT1M47S",
+      "rows_synced": 1,
+      "nhtsa_results_count": 8798
+    }
+  },
+  "dashboards": {
+    "etl": {
+      "slug": "tubes-mobilitas-etl",
+      "view": "tubes_etl.dashboard_accidents",
+      "status": "verified_read_only"
+    },
+    "elt": {
+      "slug": "tubes-mobilitas-elt",
+      "view": "tubes_elt.dashboard_accidents",
+      "status": "verified_read_only"
+    },
+    "etl_equals_elt": true
+  },
+  "checks": {
+    "airbyte_retry_regression": "passed",
+    "cleaning_unit_tests": "passed",
+    "dbt_parse": "passed",
+    "raw_verification": "passed",
+    "dbt_execution_and_test": "passed",
+    "row_comparison": "0_differences_across_296799_rows_18_cols_3_dims_8_queries",
+    "postgres_dashboards": "verified_read_only_etl_and_elt"
+  },
+  "database_bytes": 568784563,
+  "database_pretty": "542 MB",
+  "note": "Production server execution verified on Airflow, Apache Beam, Airbyte Cloud, dbt-postgres, Supabase PostgreSQL, and two read-only Apache Superset dashboards (ETL and ELT). Local SQLite benchmark (evidence/benchmark.json) preserved as supplementary single-host baseline."
+}

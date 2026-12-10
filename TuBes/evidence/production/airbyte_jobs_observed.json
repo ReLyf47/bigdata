@@ -1,0 +1,22 @@
+[
+  {
+    "jobId": 119061119,
+    "connectionId": "9217386a-14f9-4272-ae7a-6d80606561fc",
+    "status": "succeeded",
+    "startTime": "2026-12-10T04:17:23Z",
+    "lastUpdatedAt": "2026-12-10T04:21:28Z",
+    "duration": "PT4M5S",
+    "rowsSynced": 296927,
+    "bytesSynced": 328442913
+  },
+  {
+    "jobId": 119061467,
+    "connectionId": "0438afa8-9ac6-451f-8b32-ec541b108102",
+    "status": "succeeded",
+    "startTime": "2026-12-10T04:21:42Z",
+    "lastUpdatedAt": "2026-12-10T04:23:29Z",
+    "duration": "PT1M47S",
+    "rowsSynced": 1,
+    "bytesSynced": 1519194
+  }
+]

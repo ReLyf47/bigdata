@@ -1,0 +1,22 @@
+[
+  {
+    "connection_id": "9217386a-14f9-4272-ae7a-6d80606561fc",
+    "job_id": 119061119,
+    "status": "succeeded",
+    "poll_seconds": 0.9159667689818889,
+    "start_time": "2026-12-10T04:17:23Z",
+    "duration": "PT4M5S",
+    "rows_synced": 296927,
+    "bytes_synced": 328442913
+  },
+  {
+    "connection_id": "0438afa8-9ac6-451f-8b32-ec541b108102",
+    "job_id": 119061467,
+    "status": "succeeded",
+    "poll_seconds": 1.053606040077284,
+    "start_time": "2026-12-10T04:21:42Z",
+    "duration": "PT1M47S",
+    "rows_synced": 1,
+    "bytes_synced": 1519194
+  }
+]

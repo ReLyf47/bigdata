@@ -1,0 +1,151 @@
+{
+  "schema": "tubes_raw",
+  "information_schema_columns": {
+    "tubes_raw_raw__stream_tubes_accidents": [
+      {
+        "column": "_airbyte_raw_id",
+        "type": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_extracted_at",
+        "type": "timestamp with time zone",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_meta",
+        "type": "jsonb",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_generation_id",
+        "type": "bigint",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_loaded_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "column": "_airbyte_data",
+        "type": "jsonb",
+        "nullable": "NO"
+      }
+    ],
+    "tubes_raw_raw__stream_tubes_nhtsa": [
+      {
+        "column": "_airbyte_raw_id",
+        "type": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_extracted_at",
+        "type": "timestamp with time zone",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_meta",
+        "type": "jsonb",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_generation_id",
+        "type": "bigint",
+        "nullable": "NO"
+      },
+      {
+        "column": "_airbyte_loaded_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "column": "_airbyte_data",
+        "type": "jsonb",
+        "nullable": "NO"
+      }
+    ]
+  },
+  "database_bytes_at_raw_check": 507557555,
+  "database_pretty_at_raw_check": "484 MB",
+  "csv": {
+    "table": "tubes_raw.tubes_raw_raw__stream_tubes_accidents",
+    "snapshot_rows": 296927,
+    "db_rows": 296927,
+    "columns": 46,
+    "expected_headers": [
+      "ID",
+      "Source",
+      "Severity",
+      "Start_Time",
+      "End_Time",
+      "Start_Lat",
+      "Start_Lng",
+      "End_Lat",
+      "End_Lng",
+      "Distance(mi)",
+      "Description",
+      "Street",
+      "City",
+      "County",
+      "State",
+      "Zipcode",
+      "Country",
+      "Timezone",
+      "Airport_Code",
+      "Weather_Timestamp",
+      "Temperature(F)",
+      "Wind_Chill(F)",
+      "Humidity(%)",
+      "Pressure(in)",
+      "Visibility(mi)",
+      "Wind_Direction",
+      "Wind_Speed(mph)",
+      "Precipitation(in)",
+      "Weather_Condition",
+      "Amenity",
+      "Bump",
+      "Crossing",
+      "Give_Way",
+      "Junction",
+      "No_Exit",
+      "Railway",
+      "Roundabout",
+      "Station",
+      "Stop",
+      "Traffic_Calming",
+      "Traffic_Signal",
+      "Turning_Loop",
+      "Sunrise_Sunset",
+      "Civil_Twilight",
+      "Nautical_Twilight",
+      "Astronomical_Twilight"
+    ],
+    "keys_mismatch_rows": 0,
+    "snapshot_distinct_ids": 296799,
+    "db_distinct_ids": 296799,
+    "duplicate_rows_preserved": 128,
+    "snapshot_empty_temperature": 6733,
+    "db_empty_temperature": 6733,
+    "snapshot_empty_weather": 6791,
+    "db_empty_weather": 6791,
+    "nan_or_none_literal_count": 0,
+    "full_multiset_exact_match": true
+  },
+  "json": {
+    "table": "tubes_raw.tubes_raw_raw__stream_tubes_nhtsa",
+    "db_payload_rows": 1,
+    "snapshot_results_count": 8798,
+    "db_results_count": 8798,
+    "results_deep_equal": true,
+    "full_payload_deep_equal": true,
+    "top_level_keys_snapshot": [
+      "Count",
+      "Results"
+    ],
+    "top_level_keys_db": [
+      "Count",
+      "Results"
+    ]
+  }
+}

@@ -1,19 +1,49 @@
-"""Provision the TuBes dashboard in an initialized local Apache Superset instance."""
+"""Provision the TuBes ETL and ELT dashboards in an initialized local Apache Superset instance."""
 
 import json
 import os
-import sqlite3
 from pathlib import Path
 
+from sqlalchemy import text
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError, SQLAlchemyError
 from superset.app import create_app
 from superset.extensions import db
 
 
-NAME = "Kecelakaan Lalu Lintas AS"
-SLUG = "tubes-mobilitas"
 VIEW = "dashboard_accidents"
-WAREHOUSE_NAME = "TuBes · Warehouse ELT"
-DEFAULT_WAREHOUSE = Path(__file__).resolve().parents[1] / "runtime" / "elt.sqlite"
+RUNTIME_DIR = Path(__file__).resolve().parents[1] / "runtime"
+PIPELINES = [
+    {
+        "key": "etl",
+        "slug": "tubes-mobilitas-etl",
+        "name": "Kecelakaan Lalu Lintas AS — ETL",
+        "database_name": "TuBes · Warehouse ETL",
+        "dataset_name": "dashboard_accidents_etl",
+        "postgres_schema": "tubes_etl",
+        "sqlite_file": "etl.sqlite",
+        "sqlite_env": "TUBES_WAREHOUSE_ETL",
+        "description": (
+            "Dashboard pipeline ETL (Airflow -> Apache Beam -> Supabase tubes_etl.dashboard_accidents). "
+            "Eksplorasi sampel US Accidents (2020–2023). Tingkat dampak 1–4 mengikuti kategori gangguan lalu lintas."
+        ),
+    },
+    {
+        "key": "elt",
+        "slug": "tubes-mobilitas-elt",
+        "name": "Kecelakaan Lalu Lintas AS — ELT",
+        "database_name": "TuBes · Warehouse ELT",
+        "dataset_name": "dashboard_accidents_elt",
+        "postgres_schema": "tubes_elt",
+        "sqlite_file": "elt.sqlite",
+        "sqlite_env": "TUBES_WAREHOUSE_ELT",
+        "description": (
+            "Dashboard pipeline ELT (Airflow -> Airbyte Cloud -> dbt -> Supabase tubes_elt.dashboard_accidents). "
+            "Eksplorasi sampel US Accidents (2020–2023). Tingkat dampak 1–4 mengikuti kategori gangguan lalu lintas."
+        ),
+    },
+]
+LEGACY_SLUG = "tubes-mobilitas"
 METRICS = {
     "Jumlah kecelakaan": ("COUNT(*)", ",.0f"),
     "Durasi rata-rata": ("AVG(duration_min)", ",.1f"),
@@ -49,33 +79,72 @@ CHART_ROWS = [
 ]
 
 
-def register_dataset():
+def warehouse_connection(spec):
+    backend = os.environ.get("TUBES_DASHBOARD_BACKEND", "postgres")
+    if backend == "sqlite":
+        warehouse = Path(os.environ.get(spec["sqlite_env"], RUNTIME_DIR / spec["sqlite_file"])).resolve(strict=True)
+        return f"sqlite:///{warehouse.as_uri()}?mode=ro&uri=true", None
+    if backend != "postgres":
+        raise SystemExit("TUBES_DASHBOARD_BACKEND harus postgres atau sqlite.")
+
+    dsn = os.environ.get("TUBES_DASHBOARD_PG_DSN")
+    if not dsn:
+        raise SystemExit("Isi TUBES_DASHBOARD_PG_DSN untuk warehouse PostgreSQL.")
+    try:
+        url = make_url(dsn)
+    except (ArgumentError, ValueError):
+        raise SystemExit("Format TUBES_DASHBOARD_PG_DSN tidak valid.") from None
+    if url.drivername not in {"postgres", "postgresql", "postgresql+psycopg2"}:
+        raise SystemExit("TUBES_DASHBOARD_PG_DSN harus menggunakan PostgreSQL dengan psycopg2.")
+
+    url = url.set(drivername="postgresql+psycopg2")
+    if "connect_timeout" not in url.query:
+        url = url.update_query_dict({"connect_timeout": "15"})
+    if url.host and url.host.endswith(".supabase.com"):
+        sslmode = url.query.get("sslmode", "require")
+        if sslmode not in ("require", "verify-ca", "verify-full"):
+            raise SystemExit("Koneksi Supabase memerlukan TLS (sslmode=require, verify-ca, atau verify-full).")
+        url = url.update_query_dict({"sslmode": sslmode})
+    return url.render_as_string(hide_password=False), spec["postgres_schema"]
+
+
+def register_dataset(spec):
     from superset.connectors.sqla.models import SqlaTable, SqlMetric
     from superset.models.core import Database
 
-    warehouse = Path(os.environ.get("TUBES_WAREHOUSE", DEFAULT_WAREHOUSE)).resolve(strict=True)
-    uri = f"{warehouse.as_uri()}?mode=ro"
-    with sqlite3.connect(uri, uri=True) as connection:
-        connection.execute(f"SELECT * FROM {VIEW} LIMIT 1").fetchone()
-
-    database = db.session.query(Database).filter_by(database_name=WAREHOUSE_NAME).one_or_none()
+    uri, schema = warehouse_connection(spec)
+    relation = f"{schema}.{VIEW}" if schema else VIEW
+    database = db.session.query(Database).filter_by(database_name=spec["database_name"]).one_or_none()
     if database is None:
-        database = Database(database_name=WAREHOUSE_NAME, expose_in_sqllab=False)
+        database = Database(database_name=spec["database_name"], expose_in_sqllab=False)
         db.session.add(database)
-    database.set_sqlalchemy_uri(f"sqlite:///{uri}&uri=true")
+    database.expose_in_sqllab = False
+    database.allow_dml = False
+    database.set_sqlalchemy_uri(uri)
     db.session.flush()
 
-    dataset = db.session.query(SqlaTable).filter_by(database_id=database.id, table_name=VIEW).one_or_none()
+    dataset = db.session.query(SqlaTable).filter_by(table_name=spec["dataset_name"]).one_or_none()
     if dataset is None:
-        dataset = SqlaTable(table_name=VIEW, database=database, main_dttm_col="crash_date")
+        dataset = SqlaTable(table_name=spec["dataset_name"], database=database, main_dttm_col="crash_date")
         db.session.add(dataset)
-    dataset.fetch_metadata()
+    dataset.database = database
+    dataset.schema = schema
+    dataset.sql = f"SELECT * FROM {relation}"
+    try:
+        with database.get_sqla_engine() as engine, engine.connect() as connection:
+            connection.execute(text(f"SELECT 1 FROM {relation} LIMIT 1")).close()
+        dataset.fetch_metadata()
+    except SQLAlchemyError as error:
+        raise SystemExit(f"Gagal membaca {relation}: {error.__class__.__name__}") from None
     columns = {column.column_name: column for column in dataset.columns}
-    columns["crash_date"].type = "DATE"
+    if schema is None or not columns["crash_date"].is_temporal:
+        columns["crash_date"].type = "DATE"
+        columns["crash_year"].type = "INTEGER"
+        columns["severity"].type = "INTEGER"
+        columns["state_code"].type = "TEXT"
+    if not columns["crash_date"].is_temporal:
+        raise SystemExit(f"Kolom crash_date pada {relation} memerlukan tipe DATE atau TIMESTAMP.")
     columns["crash_date"].is_dttm = True
-    columns["crash_year"].type = "INTEGER"
-    columns["severity"].type = "INTEGER"
-    columns["state_code"].type = "TEXT"
     metrics = {metric.metric_name: metric for metric in dataset.metrics}
     for name, (expression, format_code) in METRICS.items():
         metric = metrics.get(name)
@@ -107,19 +176,21 @@ def register_chart(dataset, title, viz_type, settings):
     return chart
 
 
-def register_dashboard(dataset):
+def register_dashboard(spec, dataset):
     from superset.models.dashboard import Dashboard
 
-    dashboard = db.session.query(Dashboard).filter_by(slug=SLUG).one_or_none()
+    dashboard = db.session.query(Dashboard).filter_by(slug=spec["slug"]).one_or_none()
     if dashboard is None:
-        dashboard = Dashboard(slug=SLUG, dashboard_title=NAME, published=True)
+        dashboard = Dashboard(slug=spec["slug"], dashboard_title=spec["name"], published=True)
         db.session.add(dashboard)
+    dashboard.dashboard_title = spec["name"]
+    dashboard.published = True
     row_ids = [f"ROW-{i}" for i in range(len(CHART_ROWS))]
     layout = {
         "DASHBOARD_VERSION_KEY": "v2",
         "ROOT_ID": {"id": "ROOT_ID", "type": "ROOT", "children": ["GRID_ID"]},
         "GRID_ID": {"id": "GRID_ID", "type": "GRID", "children": row_ids, "parents": ["ROOT_ID"]},
-        "HEADER_ID": {"id": "HEADER_ID", "type": "HEADER", "meta": {"text": NAME}},
+        "HEADER_ID": {"id": "HEADER_ID", "type": "HEADER", "meta": {"text": spec["name"]}},
     }
     charts = []
     for row_id, row in zip(row_ids, CHART_ROWS):
@@ -140,10 +211,7 @@ def register_dashboard(dataset):
             "meta": {"background": "BACKGROUND_TRANSPARENT"},
         }
     dashboard.slices = charts
-    dashboard.description = (
-        "Eksplorasi sampel US Accidents (2020–2023). Tingkat dampak 1–4 mengikuti kategori "
-        "gangguan lalu lintas dari sumber data."
-    )
+    dashboard.description = spec["description"]
     dashboard.position_json = json.dumps(layout)
     dashboard.json_metadata = json.dumps({
         "native_filter_configuration": [
@@ -157,10 +225,38 @@ def register_dashboard(dataset):
         "refresh_frequency": 0,
         "color_scheme": "supersetColors",
     })
+    return dashboard, charts
+
+
+def cleanup_legacy_dashboard():
+    from superset.connectors.sqla.models import SqlaTable
+    from superset.models.dashboard import Dashboard
+
+    legacy = db.session.query(Dashboard).filter_by(slug=LEGACY_SLUG).one_or_none()
+    if legacy is not None:
+        orphan_candidates = list(legacy.slices)
+        legacy.slices = []
+        db.session.delete(legacy)
+        db.session.flush()
+        for chart in orphan_candidates:
+            if not chart.dashboards:
+                db.session.delete(chart)
+        db.session.flush()
+    legacy_table = db.session.query(SqlaTable).filter_by(table_name=VIEW).one_or_none()
+    if legacy_table is not None:
+        db.session.delete(legacy_table)
+        db.session.flush()
+
+
+def main():
+    cleanup_legacy_dashboard()
+    for spec in PIPELINES:
+        dataset = register_dataset(spec)
+        dashboard, charts = register_dashboard(spec, dataset)
+        print(f"Dashboard {spec['key'].upper()} siap di /superset/dashboard/{dashboard.slug}/ ({len(charts)} visual, {len(FILTERS)} filter)")
     db.session.commit()
-    print(f"Dashboard siap di /superset/dashboard/{SLUG}/ ({len(charts)} visual, {len(FILTERS)} filter)")
 
 
 if __name__ == "__main__":
     with create_app().test_request_context():
-        register_dashboard(register_dataset())
+        main()

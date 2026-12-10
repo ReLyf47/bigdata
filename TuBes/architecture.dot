@@ -1,35 +1,40 @@
 digraph Pipeline {
-    graph [rankdir=TB, bgcolor="white", margin=0.06, pad=0.06, nodesep=0.34, ranksep=0.40];
-    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
-          margin="0.16,0.105", color="#BCCBDD", fillcolor="#F2F6FA", fontcolor="#172839"];
+    graph [rankdir=TB, bgcolor="white", margin=0.06, pad=0.06, nodesep=0.28, ranksep=0.38];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10.5,
+          margin="0.14,0.09", color="#BCCBDD", fillcolor="#F2F6FA", fontcolor="#172839"];
     edge [color="#637B93", arrowsize=0.7, penwidth=1.15];
 
-    kaggle [label="Kaggle US Accidents\nArsip CSV asli"];
-    nhtsa [label="NHTSA Crash API\nSnapshot respons JSON"];
-    snapshot [label="Snapshot eksperimen\nCSV sampel tetap + JSON utuh", fillcolor="#E4EDF8"];
-    extract [label="Extract: salin file, catat metadata dan checksum", fillcolor="#E4EDF8"];
-    lake_etl [label="Data lake ETL\nCSV + JSON mentah"];
-    lake_elt [label="Data lake ELT\nCSV + JSON mentah"];
-    pandas [label="Transform ETL\nPandas: bersihkan, join, buat fitur", fillcolor="#DFF3EA", color="#91C2AE"];
-    raw [label="Load ELT ke SQLite\nraw_accidents + raw_nhtsa", fillcolor="#FFF0DB", color="#D7AF78"];
-    etl [label="Load ETL ke SQLite\nFakta + 3 dimensi", fillcolor="#DFF3EA", color="#91C2AE"];
-    sql [label="Transform ELT di SQLite\nSQL: bersihkan, join, buat fitur", fillcolor="#FFF0DB", color="#D7AF78"];
-    elt [label="Warehouse ELT (SQLite)\nFakta + 3 dimensi + view", fillcolor="#FFF0DB", color="#D7AF78"];
-    compare [label="Verifikasi warehouse\nAturan mutu + perbandingan per baris", fillcolor="#E4EDF8"];
-    dashboard [label="Apache Superset\nKPI, tren, distribusi, filter", fillcolor="#E4EDF8"];
+    kaggle [label="Kaggle US Accidents\nArsip CSV (7,73 jt baris)"];
+    nhtsa [label="NHTSA Crash API\nSnapshot JSON (8.798 kasus)"];
+    snapshot [label="Snapshot Bersama (runtime/source/)\n296.927 CSV (128 duplikat) + 8.798 JSON\nDipublikasi HTTPS: codex/tubes-sources", fillcolor="#E4EDF8"];
+    airflow [label="Orkestrasi Apache Airflow\ntubes_etl_elt_production (100.110.57.7:8080)", fillcolor="#E4EDF8"];
+
+    lake_etl [label="Data Lake ETL\nruntime/production/etl/lake/", fillcolor="#DFF3EA", color="#91C2AE"];
+    beam [label="Apache Beam DirectRunner + Pandas\nExtract, deduplikasi, IQR, min-max, encoding, join", fillcolor="#DFF3EA", color="#91C2AE"];
+    etl_wh [label="Supabase PostgreSQL: tubes_etl\nfact_accident (296.799 x 18) + 3 dimensi + view", fillcolor="#DFF3EA", color="#91C2AE"];
+
+    airbyte [label="Airbyte Cloud (File HTTPS)\nCSV (dtype string) + JSON (full refresh)", fillcolor="#FFF0DB", color="#D7AF78"];
+    raw_wh [label="Supabase Data Lake / Raw: tubes_raw\ntubes_raw_raw__stream_tubes_accidents (JSONB)\ntubes_raw_raw__stream_tubes_nhtsa (JSONB)", fillcolor="#FFF0DB", color="#D7AF78"];
+    dbt [label="dbt-postgres (tubes_staging views -> publish_elt)\nCleaning SQL, percentile_cont, join, dbt test", fillcolor="#FFF0DB", color="#D7AF78"];
+    elt_wh [label="Supabase PostgreSQL: tubes_elt\nfact_accident (296.799 x 18) + 3 dims + views", fillcolor="#FFF0DB", color="#D7AF78"];
+
+    dash_etl [label="Superset Dashboard ETL (read-only)\ntubes-mobilitas-etl -> tubes_etl.dashboard_accidents", fillcolor="#DFF3EA", color="#91C2AE"];
+    compare [label="Audit & Perbandingan\n8 aturan mutu, PK/FK, 0 selisih, 8 SQL", fillcolor="#E4EDF8"];
+    dash_elt [label="Superset Dashboard ELT (read-only)\ntubes-mobilitas-elt -> tubes_elt.dashboard_accidents", fillcolor="#FFF0DB", color="#D7AF78"];
 
     {rank=same; kaggle; nhtsa;}
     kaggle -> snapshot;
     nhtsa -> snapshot;
-    snapshot -> extract;
-    extract -> {lake_etl lake_elt};
-    {rank=same; lake_etl; lake_elt;}
-    lake_etl -> pandas -> etl;
-    lake_elt -> raw -> sql -> elt;
-    {rank=same; pandas; raw;}
-    {rank=same; etl; sql;}
-    {rank=same; compare; dashboard;}
-    etl -> compare;
-    elt -> compare;
-    elt -> dashboard;
+    snapshot -> airflow;
+    airflow -> {lake_etl airbyte};
+    {rank=same; lake_etl; airbyte;}
+    lake_etl -> beam -> etl_wh;
+    airbyte -> raw_wh -> dbt -> elt_wh;
+    {rank=same; beam; raw_wh;}
+    {rank=same; etl_wh; elt_wh;}
+    {rank=same; dash_etl; compare; dash_elt;}
+    etl_wh -> dash_etl;
+    etl_wh -> compare;
+    elt_wh -> compare;
+    elt_wh -> dash_elt;
 }

@@ -1,10 +1,176 @@
 {
   "alat": "Apache Superset 6.1.0 + Chromium",
-  "dashboard": "/superset/dashboard/tubes-mobilitas/",
-  "warehouse": "../runtime/elt.sqlite",
-  "view": "dashboard_accidents",
-  "koneksi_read_only": "Lulus, operasi tulis ditolak oleh SQLite",
-  "browser_errors": [],
+  "role": "tubes_dashboard",
+  "koneksi_read_only": {
+    "default_transaction_read_only": "on",
+    "tubes_etl_rows": 296799,
+    "tubes_elt_rows": 296799,
+    "rejections": {
+      "etl_write": "ReadOnlySqlTransaction: cannot execute CREATE TABLE in a read-only transaction",
+      "elt_write": "ReadOnlySqlTransaction: cannot execute CREATE TABLE in a read-only transaction",
+      "raw_read": "InsufficientPrivilege: permission denied for schema tubes_raw\nLINE 1: SELECT count(*) FROM tubes_raw.tubes_raw_raw__stream_tubes_a...\n                             ^",
+      "staging_read": "InsufficientPrivilege: permission denied for schema tubes_staging\nLINE 1: SELECT count(*) FROM tubes_staging.tubes_clean\n                             ^"
+    }
+  },
+  "etl_equals_elt": true,
+  "dashboards": {
+    "etl": {
+      "dashboard": "/superset/dashboard/tubes-mobilitas-etl/",
+      "title": "Kecelakaan Lalu Lintas AS \u2014 ETL",
+      "warehouse": "Supabase PostgreSQL (tubes_etl.dashboard_accidents)",
+      "view": "tubes_etl.dashboard_accidents",
+      "dataset": "dashboard_accidents_etl",
+      "screenshots": {
+        "baseline": "dashboard_etl.png",
+        "filtered": "dashboard_etl_filtered.png"
+      },
+      "browser_errors": [],
+      "baseline": {
+        "filter_ui": {},
+        "respon_chart_http_200": 6,
+        "semua_hasil_visual_sama_dengan_sql": true,
+        "kpi": {
+          "jumlah": 296799,
+          "durasi_rerata_menit": 636.767821,
+          "persentase_tingkat_4": 2.386464
+        },
+        "jumlah_bulan": 39,
+        "distribusi_tingkat_dampak": {
+          "1": 4123,
+          "2": 259863,
+          "3": 25730,
+          "4": 7083
+        },
+        "negara_bagian_teratas": {
+          "CA": 67270,
+          "FL": 41085,
+          "TX": 17862,
+          "SC": 14701,
+          "VA": 14044,
+          "NY": 13193,
+          "PA": 13001,
+          "NC": 11963,
+          "MN": 7987,
+          "TN": 6880
+        },
+        "sample_sql_queries": [
+          "SELECT AVG(CASE WHEN severity = 4 THEN 1.0 ELSE 0.0 END) AS \"Proporsi tingkat 4\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+          "SELECT COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+          "SELECT AVG(duration_min) AS \"Durasi rata-rata\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+          "SELECT DATE_TRUNC('month', crash_date) AS crash_date, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table GROUP BY DATE_TRUNC('month', crash_date) ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;",
+          "SELECT state_code AS state_code, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table GROUP BY state_code ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 10;",
+          "SELECT severity AS severity, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table GROUP BY severity ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;"
+        ]
+      },
+      "filtered": {
+        "filter_ui": {
+          "crash_year": 2022,
+          "state_code": "CA",
+          "severity": 4
+        },
+        "respon_chart_http_200": 6,
+        "semua_hasil_visual_sama_dengan_sql": true,
+        "kpi": {
+          "jumlah": 202,
+          "durasi_rerata_menit": 1041.679538,
+          "persentase_tingkat_4": 100.0
+        },
+        "jumlah_bulan": 12,
+        "distribusi_tingkat_dampak": {
+          "4": 202
+        },
+        "negara_bagian_teratas": {
+          "CA": 202
+        },
+        "sample_sql_queries": [
+          "SELECT severity AS severity, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY severity ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;",
+          "SELECT state_code AS state_code, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY state_code ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 10;",
+          "SELECT AVG(CASE WHEN severity = 4 THEN 1.0 ELSE 0.0 END) AS \"Proporsi tingkat 4\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+          "SELECT COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+          "SELECT AVG(duration_min) AS \"Durasi rata-rata\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+          "SELECT DATE_TRUNC('month', crash_date) AS crash_date, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_etl.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY DATE_TRUNC('month', crash_date) ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;"
+        ]
+      }
+    },
+    "elt": {
+      "dashboard": "/superset/dashboard/tubes-mobilitas-elt/",
+      "title": "Kecelakaan Lalu Lintas AS \u2014 ELT",
+      "warehouse": "Supabase PostgreSQL (tubes_elt.dashboard_accidents)",
+      "view": "tubes_elt.dashboard_accidents",
+      "dataset": "dashboard_accidents_elt",
+      "screenshots": {
+        "baseline": "dashboard_elt.png",
+        "filtered": "dashboard_elt_filtered.png"
+      },
+      "browser_errors": [],
+      "baseline": {
+        "filter_ui": {},
+        "respon_chart_http_200": 6,
+        "semua_hasil_visual_sama_dengan_sql": true,
+        "kpi": {
+          "jumlah": 296799,
+          "durasi_rerata_menit": 636.767821,
+          "persentase_tingkat_4": 2.386464
+        },
+        "jumlah_bulan": 39,
+        "distribusi_tingkat_dampak": {
+          "1": 4123,
+          "2": 259863,
+          "3": 25730,
+          "4": 7083
+        },
+        "negara_bagian_teratas": {
+          "CA": 67270,
+          "FL": 41085,
+          "TX": 17862,
+          "SC": 14701,
+          "VA": 14044,
+          "NY": 13193,
+          "PA": 13001,
+          "NC": 11963,
+          "MN": 7987,
+          "TN": 6880
+        },
+        "sample_sql_queries": [
+          "SELECT state_code AS state_code, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table GROUP BY state_code ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 10;",
+          "SELECT COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+          "SELECT AVG(duration_min) AS \"Durasi rata-rata\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+          "SELECT severity AS severity, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table GROUP BY severity ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;",
+          "SELECT AVG(CASE WHEN severity = 4 THEN 1.0 ELSE 0.0 END) AS \"Proporsi tingkat 4\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+          "SELECT DATE_TRUNC('month', crash_date) AS crash_date, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table GROUP BY DATE_TRUNC('month', crash_date) ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;"
+        ]
+      },
+      "filtered": {
+        "filter_ui": {
+          "crash_year": 2022,
+          "state_code": "CA",
+          "severity": 4
+        },
+        "respon_chart_http_200": 6,
+        "semua_hasil_visual_sama_dengan_sql": true,
+        "kpi": {
+          "jumlah": 202,
+          "durasi_rerata_menit": 1041.679538,
+          "persentase_tingkat_4": 100.0
+        },
+        "jumlah_bulan": 12,
+        "distribusi_tingkat_dampak": {
+          "4": 202
+        },
+        "negara_bagian_teratas": {
+          "CA": 202
+        },
+        "sample_sql_queries": [
+          "SELECT COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+          "SELECT state_code AS state_code, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY state_code ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 10;",
+          "SELECT AVG(CASE WHEN severity = 4 THEN 1.0 ELSE 0.0 END) AS \"Proporsi tingkat 4\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+          "SELECT DATE_TRUNC('month', crash_date) AS crash_date, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY DATE_TRUNC('month', crash_date) ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;",
+          "SELECT AVG(duration_min) AS \"Durasi rata-rata\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+          "SELECT severity AS severity, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY severity ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;"
+        ]
+      }
+    }
+  },
   "baseline": {
     "filter_ui": {},
     "respon_chart_http_200": 6,
@@ -16,10 +182,10 @@
     },
     "jumlah_bulan": 39,
     "distribusi_tingkat_dampak": {
+      "1": 4123,
       "2": 259863,
       "3": 25730,
-      "4": 7083,
-      "1": 4123
+      "4": 7083
     },
     "negara_bagian_teratas": {
       "CA": 67270,
@@ -32,7 +198,15 @@
       "NC": 11963,
       "MN": 7987,
       "TN": 6880
-    }
+    },
+    "sample_sql_queries": [
+      "SELECT state_code AS state_code, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table GROUP BY state_code ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 10;",
+      "SELECT COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+      "SELECT AVG(duration_min) AS \"Durasi rata-rata\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+      "SELECT severity AS severity, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table GROUP BY severity ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;",
+      "SELECT AVG(CASE WHEN severity = 4 THEN 1.0 ELSE 0.0 END) AS \"Proporsi tingkat 4\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \n LIMIT 1000;",
+      "SELECT DATE_TRUNC('month', crash_date) AS crash_date, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table GROUP BY DATE_TRUNC('month', crash_date) ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;"
+    ]
   },
   "filtered": {
     "filter_ui": {
@@ -53,6 +227,14 @@
     },
     "negara_bagian_teratas": {
       "CA": 202
-    }
+    },
+    "sample_sql_queries": [
+      "SELECT COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+      "SELECT state_code AS state_code, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY state_code ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 10;",
+      "SELECT AVG(CASE WHEN severity = 4 THEN 1.0 ELSE 0.0 END) AS \"Proporsi tingkat 4\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+      "SELECT DATE_TRUNC('month', crash_date) AS crash_date, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY DATE_TRUNC('month', crash_date) ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;",
+      "SELECT AVG(duration_min) AS \"Durasi rata-rata\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) \n LIMIT 1000;",
+      "SELECT severity AS severity, COUNT(*) AS \"Jumlah kecelakaan\" \nFROM (SELECT * FROM tubes_elt.dashboard_accidents\n) AS virtual_table \nWHERE crash_year IN (2022) AND state_code IN ('CA') AND severity IN (4) GROUP BY severity ORDER BY \"Jumlah kecelakaan\" DESC \n LIMIT 1000;"
+    ]
   }
 }

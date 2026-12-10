@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: airbyte
+    schema: "{{ var('raw_schema', 'tubes_raw') }}"
+    tables:
+      - name: accidents
+        identifier: "{{ var('kaggle_raw_table', 'tubes_raw_raw__stream_tubes_accidents') }}"
+        description: Satu objek JSONB per baris CSV mentah yang disinkronkan Airbyte.
+      - name: nhtsa
+        identifier: "{{ var('nhtsa_raw_table', 'tubes_raw_raw__stream_tubes_nhtsa') }}"
+        description: Respons GetCaseList mentah dengan array Results.
+  - name: warehouse
+    schema: "{{ target.schema }}"
+    tables:
+      - name: ref_state
+      - name: dim_state
+      - name: dim_date
+      - name: dim_weather
+      - name: fact_accident

@@ -1,0 +1,14 @@
+name: tubes_elt
+version: '1.0.0'
+config-version: 2
+profile: tubes_elt
+
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+
+models:
+  tubes_elt:
+    +schema: "{{ var('elt_stage_schema', 'tubes_staging') }}"
+    +materialized: view
+    +tags: [tubes_elt_stage]

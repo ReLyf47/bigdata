@@ -1,0 +1,24 @@
+{
+  "rows": 296799,
+  "columns": 18,
+  "states": 49,
+  "months": 39,
+  "nhtsa_covered_rows": 18059,
+  "checks": {
+    "minimum_size": true,
+    "uniqueness": true,
+    "null_check": true,
+    "range_check": true,
+    "datatype_consistency": true,
+    "referential_integrity": true,
+    "distribution": true,
+    "derived_features": true
+  },
+  "seconds": 376.63428,
+  "step_seconds": {
+    "run": 164.356562,
+    "publish_elt": 73.988316,
+    "test": 131.832676
+  },
+  "status": "ok"
+}
